@@ -1,15 +1,17 @@
-function searchHostel() {
-    let city = document.getElementById("city").value.toLowerCase().trim();
-    let type = document.getElementById("hostelType").value;
-    let hostels = document.querySelectorAll("#hostels .card");
+function searchHostel(event) {
+    event.preventDefault();
+
+    const city = document.getElementById("city").value.toLowerCase().trim();
+    const type = document.getElementById("hostelType").value;
+    const hostels = document.querySelectorAll("#hostels .card");
     let found = 0;
 
     hostels.forEach(function(hostel) {
-        let location = hostel.innerText.toLowerCase();
-        let hostelType = hostel.getAttribute("data-type");
+        const location = hostel.innerText.toLowerCase();
+        const hostelType = hostel.getAttribute("data-type");
 
-        let cityMatch = city === "" || location.includes(city);
-        let typeMatch = type === "" || hostelType === type;
+        const cityMatch = city === "" || location.includes(city);
+        const typeMatch = type === "" || hostelType === type;
 
         if (cityMatch && typeMatch) {
             hostel.style.display = "";
@@ -185,6 +187,20 @@ function initializeHeroScene() {
 
 initializeHeroScene();
 
+const defaultHostelFacilities = "Gym, Mess, Library, Transport, Wi-Fi";
+
+function createFacilitiesElement(className) {
+    const element = document.createElement("p");
+    element.className = className;
+
+    const label = document.createElement("strong");
+    label.textContent = "Facilities: ";
+    element.appendChild(label);
+    element.appendChild(document.createTextNode(defaultHostelFacilities));
+
+    return element;
+}
+
 function showDetails(name, city, rent, vacant, occupied) {
     document.getElementById("modalTitle").innerText =
         name + " - Hostel Details";
@@ -195,6 +211,7 @@ function showDetails(name, city, rent, vacant, occupied) {
         <p><strong>Monthly Rent:</strong> Rs. ${rent}</p>
         <p><strong>Rooms Available:</strong> ${vacant}</p>
         <p><strong>Rooms Occupied:</strong> ${occupied}</p>
+        <div id="modalFacilities"></div>
 
         <hr>
         <h5>Book Your Room</h5>
@@ -240,6 +257,10 @@ function showDetails(name, city, rent, vacant, occupied) {
         </form>
     `;
 
+    document.getElementById("modalFacilities").appendChild(
+        createFacilitiesElement("mb-3")
+    );
+
     const modalElement = document.getElementById("hostelModal");
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
     modal.show();
@@ -249,6 +270,15 @@ document.querySelectorAll("#hostels .card").forEach(function(card) {
     const vacant = card.getAttribute("data-vacant");
     const occupied = card.getAttribute("data-occupied");
     const button = card.querySelector(".btn");
+
+    if (button) {
+        button.parentElement.insertBefore(
+            createFacilitiesElement(
+                "card-text hostel-facilities"
+            ),
+            button
+        );
+    }
 
     if (vacant !== null && occupied !== null && button) {
         button.insertAdjacentHTML(
