@@ -10,14 +10,27 @@
 </head>
 <body>
     
-<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+<nav class="navbar navbar-expand-lg navbar-dark">
     <div class="container">
-        <a class="navbar-brand" href="#">Hostel dekho</a>
-
         <button class="navbar-toggler" type="button"
-            data-bs-toggle="collapse" data-bs-target="#menu">
+                data-bs-toggle="collapse" data-bs-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
+        <a class="navbar-brand" href="#">
+            <span class="navbar-logo" aria-hidden="true">
+                <span class="navbar-logo-roof"></span>
+            </span>
+            <span>Hostel dekho</span>
+        </a>
+
+        <div class="navbar-actions">
+            <button class="theme-toggle" id="themeToggle" type="button"
+                    aria-label="Switch to dark mode" aria-pressed="false">
+                <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                <span id="themeToggleLabel">Dark mode</span>
+            </button>
+        </div>
 
         <div class="collapse navbar-collapse" id="menu">
             <ul class="navbar-nav ms-auto">
@@ -49,33 +62,56 @@
 <section class="search" aria-labelledby="searchHeading">
     <div class="container">
         <div class="search-heading">
+            <span class="search-eyebrow">QUICK HOSTEL FINDER</span>
             <h2 id="searchHeading">Find Your Hostel</h2>
             <p>Search available hostels by city and hostel type.</p>
         </div>
 
-        <form class="search-form" onsubmit="searchHostel(event)">
+        <form class="search-form" id="hostelSearchForm" onsubmit="searchHostel(event)">
             <div class="row g-3 align-items-end">
                 <div class="col-12 col-md-5">
-                    <label class="form-label" for="city">City</label>
-                    <input class="form-control"
-                           type="search"
-                           id="city"
-                           placeholder="Enter a city, e.g. Rajkot">
+                    <label class="form-label" for="city">City or area</label>
+                    <div class="search-control-wrap search-select-wrap">
+                        <svg class="search-field-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"></path>
+                            <circle cx="12" cy="10" r="2.5"></circle>
+                        </svg>
+                        <input class="form-control"
+                               type="search"
+                               id="city"
+                               autocomplete="off"
+                               placeholder="Try Rajkot or Sitamarhi">
+                    </div>
                 </div>
 
                 <div class="col-12 col-md-4">
-                    <label class="form-label" for="hostelType">Hostel Type</label>
-                    <select class="form-select" id="hostelType">
-                        <option value="">All hostel types</option>
-                        <option value="boy">Boys Hostel</option>
-                        <option value="girl">Girls Hostel</option>
-                    </select>
+                    <label class="form-label" for="hostelType">Hostel type</label>
+                    <div class="search-control-wrap">
+                        <svg class="search-field-icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"></path>
+                        </svg>
+                        <select class="form-select" id="hostelType">
+                            <option value="">All hostel types</option>
+                            <option value="boy">Boys Hostel</option>
+                            <option value="girl">Girls Hostel</option>
+                        </select>
+                    </div>
                 </div>
 
                 <div class="col-12 col-md-3">
-                    <button class="btn btn-primary search-submit w-100" type="submit">
-                        Search Hostels
-                    </button>
+                    <div class="search-actions">
+                        <button class="btn btn-primary search-submit" type="submit">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="10.8" cy="10.8" r="6.8"></circle>
+                                <path d="m16 16 5 5"></path>
+                            </svg>
+                            Search
+                        </button>
+                        <button class="search-clear" id="clearHostelSearch" type="button"
+                                aria-label="Clear city and hostel type">
+                            Clear
+                        </button>
+                    </div>
                 </div>
             </div>
             <p id="message" class="search-message" role="status" aria-live="polite"></p>
@@ -86,7 +122,43 @@
 
     
 <section class="container my-5" id="hostels">
-    <h2 class="text-center mb-4">Available Hostels</h2>
+    <div class="hostel-list-heading">
+        <h2>Available Hostels</h2>
+        <div class="hostel-list-tools">
+            <div class="hostel-list-actions">
+                <div class="hostel-sort-control">
+                    <svg class="hostel-sort-icon" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8 4v16M4 8l4-4 4 4M16 20V4m-4 12 4 4 4-4"></path>
+                    </svg>
+                    <label for="hostelSort">Sort by</label>
+                    <div class="hostel-sort-select-wrap">
+                        <select id="hostelSort" class="hostel-sort-select">
+                            <option value="featured">Recommended</option>
+                            <option value="rent-asc">Rent: low to high</option>
+                            <option value="rent-desc">Rent: high to low</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="saved-hostels-filter" id="savedHostelsFilter"
+                        type="button" aria-pressed="false" aria-label="Show saved hostels">
+                    <span aria-hidden="true">♡</span>
+                    <span class="hostel-filter-label-full">Saved hostels</span>
+                    <span class="hostel-filter-label-short" aria-hidden="true">Saved</span>
+                    <span class="saved-hostels-count" id="savedHostelsCount">0</span>
+                </button>
+                <button class="compare-hostels-button" id="compareHostelsButton"
+                        type="button" aria-label="Compare selected hostels" disabled>
+                    <span class="hostel-filter-label-full">Compare hostels</span>
+                    <span class="hostel-filter-label-short" aria-hidden="true">Compare</span>
+                    <span class="compare-hostels-count" id="compareHostelsCount">0</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <p class="favorites-storage-message" id="favoritesStorageMessage"
+       role="status" aria-live="polite"></p>
+    <p class="compare-hostels-message" id="compareHostelsMessage"
+       role="status" aria-live="polite"></p>
 
     <div class="row g-4">
 
@@ -188,8 +260,8 @@
             </div>
         </div>
 
-         <div class="col-md-4">
-          <div class="card h-100 shadow" data-type="boy" data-vacant="7" data-occupied="13">
+        <div class="col-md-4">
+            <div class="card h-100 shadow" data-type="boy" data-vacant="7" data-occupied="13">
                 <div class="card-body">
                     <h3 class="card-title">Uv Boys Hostel</h3>
                     <p class="card-text">Location: Rajkot</p>
@@ -262,10 +334,10 @@
           <div class="card h-100 shadow" data-type="girl" data-vacant="8" data-occupied="12">
                 <div class="card-body">
                     <h3 class="card-title">Kirti Girls' Hostel</h3>
-                    <p class="card-text">Location: Rajkot</p>
+                    <p class="card-text">Location: Patna</p>
                     <p class="card-text">Rent: Rs. 8000 / month</p>
                     <button class="btn btn-primary"
-                            onclick="showDetails('Kirti Girls Hostel', 'Rajkot', 8000, 8, 12)">
+                            onclick="showDetails('Kirti Girls Hostel', 'Patna', 8000, 8, 12)">
                         View Details
                     </button>
                 </div>
@@ -277,7 +349,7 @@
                 <div class="card-body">
                     <h3 class="card-title">Samras Girls' Hostel</h3>
                     <p class="card-text">Location: Rajkot</p>
-                    <p class="card-text">Rent: Rs. 4000 / month</p>
+                    <p class="card-text">Rent: Rs. 7500 / month</p>
                     <button class="btn btn-primary"
                             onclick="showDetails('Samras Girls Hostel' , 'Rajkot', 4000, 5, 15)">
                         View Details
@@ -291,9 +363,93 @@
                 <div class="card-body">
                     <h3 class="card-title">Sanskruti Girls hostel</h3>
                     <p class="card-text">Location: Rajkot</p>
-                    <p class="card-text">Rent: Rs. 6000 / month</p>
+                    <p class="card-text">Rent: Rs. 6500 / month</p>
                     <button class="btn btn-primary"
                             onclick="showDetails('Sanskruti Girls hostel', 'Rajkot', 6000, 6, 14)">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow" data-type="boy" data-vacant="7" data-occupied="7">
+                <div class="card-body">
+                    <h3 class="card-title">Shravan Boys Hostel</h3>
+                    <p class="card-text">Location: Sitamarhi</p>
+                    <p class="card-text">Rent: Rs. 8000 / month</p>
+                    <button class="btn btn-primary"
+                            onclick="showDetails('Shravan Boys Hostel', 'Sitamarhi', 8000, 7, 7)">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow" data-type="boy" data-vacant="5" data-occupied="9">
+                <div class="card-body">
+                    <h3 class="card-title">Ankit Boys Hostel</h3>
+                    <p class="card-text">Location: Patna</p>
+                    <p class="card-text">Rent: Rs. 8500 / month</p>
+                    <button class="btn btn-primary"
+                            onclick="showDetails('Ankit Boys Hostel', 'Patna', 8500, 5, 9)">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow" data-type="girl" data-vacant="1" data-occupied="9">
+                <div class="card-body">
+                    <h3 class="card-title">Aniket Boys Hostel</h3>
+                    <p class="card-text">Location: Bihar, Sitamarhi, Parihar</p>
+                    <p class="card-text">Rent: Rs. 7500 / month</p>
+                    <button class="btn btn-primary"
+                            onclick="showDetails('Aniket Boys Hostel', 'Bihar, Sitamarhi, Parihar', 7500, 1, 9)">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow" data-type="girl" data-vacant="3" data-occupied="18">
+                <div class="card-body">
+                    <h3 class="card-title">Utkarsh Girls Hostel</h3>
+                    <p class="card-text">Location: Ahmedabad</p>
+                    <p class="card-text">Rent: Rs. 9500 / month</p>
+                    <button class="btn btn-primary"
+                            onclick="showDetails('Utkarsh Girls Hostel', 'Ahmedabad', 9500, 3, 18)">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow" data-type="boy" data-vacant="5" data-occupied="20" data-facilities="Gym, Mess, Library, Transport, Wi-Fi, Laundry">
+                <div class="card-body">
+                    <h3 class="card-title">NRS Boys Hostel</h3>
+                    <p class="card-text">Location: Sitamarhi, Bihar</p>
+                    <p class="card-text">Rent: Rs. 7000 / month</p>
+                    <button class="btn btn-primary"
+                            onclick="showDetails('NRS Boys Hostel', 'Sitamarhi, Bihar', 7000, 5, 20, 'Gym, Mess, Library, Transport, Wi-Fi, Laundry')">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card h-100 shadow" data-type="boy" data-vacant="6" data-occupied="18">
+                <div class="card-body">
+                    <h3 class="card-title">Sahu Boys Hostel</h3>
+                    <p class="card-text">Location: Bihar</p>
+                    <p class="card-text">Rent: Rs. 8000 / month</p>
+                    <button class="btn btn-primary"
+                            onclick="showDetails('Sahu Boys Hostel', 'Bihar', 8000, 6, 18)">
                         View Details
                     </button>
                 </div>
@@ -303,65 +459,167 @@
     </div>
 </section>
 
-<div class="modal fade" id="hostelModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="modalTitle">Hostel Details</h5>
-                <button type="button" class="btn-close"
-                        data-bs-dismiss="modal"></button>
+<div class="modal fade hostel-details-modal" id="hostelModal" tabindex="-1"
+     aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+        <div class="modal-content hostel-modal-content">
+            <div class="modal-header hostel-modal-header">
+                <div>
+                    <p class="hostel-modal-eyebrow">HOSTEL DETAILS</p>
+                    <h2 class="modal-title" id="modalTitle">Hostel Details</h2>
+                </div>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body" id="modalBody"></div>
+
+            <div class="modal-body hostel-modal-body" id="modalBody"></div>
         </div>
     </div>
 </div>
 
-<section id="contact">
+<div class="modal fade hostel-details-modal" id="hostelCompareModal" tabindex="-1"
+     aria-labelledby="hostelCompareTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+        <div class="modal-content hostel-modal-content">
+            <div class="modal-header hostel-modal-header">
+                <div>
+                    <p class="hostel-modal-eyebrow">HOSTEL COMPARISON</p>
+                    <h2 class="modal-title" id="hostelCompareTitle">Compare hostels</h2>
+                </div>
+                <button type="button" class="btn-close btn-close-white"
+                        data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body hostel-modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle hostel-compare-table">
+                        <caption class="visually-hidden">Comparison of selected hostels</caption>
+                        <thead>
+                            <tr id="hostelCompareHeader">
+                                <th scope="col">Feature</th>
+                            </tr>
+                        </thead>
+                        <tbody id="hostelCompareBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section id="contact" aria-labelledby="contactHeading">
     <div class="container">
         <div class="contact-card">
-            <div class="contact-heading">
-                <h2>Contact Us</h2>
-                <p>Have a question? Send us an enquiry and we’ll be happy to help.</p>
-            </div>
+            <div class="contact-intro">
+                <span class="contact-eyebrow">CONTACT HOSTEL DEKHO</span>
+                <h2 id="contactHeading">Let’s talk about your stay.</h2>
+                <p>Need details before choosing a hostel? Send us your question using the form.</p>
 
-            <form id="contactForm" class="contact-form">
-                <div class="row g-3">
-                    <div class="col-12 col-md-6">
-                        <label class="form-label" for="studentName">Your Name</label>
-                        <input class="form-control"
-                               type="text"
-                               id="studentName"
-                               placeholder="Enter your name"
-                               required>
+                <div class="contact-topics" aria-label="Enquiry topics">
+                    <div class="contact-topic">
+                        <span class="contact-topic-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 10h.01M15 10h.01M9 14h.01M15 14h.01M10 21v-4h4v4"></path>
+                            </svg>
+                        </span>
+                        <span>Hostel information</span>
                     </div>
-
-                    <div class="col-12 col-md-6">
-                        <label class="form-label" for="studentEmail">Your Email</label>
-                        <input class="form-control"
-                               type="email"
-                               id="studentEmail"
-                               placeholder="Enter your email"
-                               required>
+                    <div class="contact-topic">
+                        <span class="contact-topic-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="4" width="18" height="17" rx="2"></rect>
+                                <path d="M16 2v4M8 2v4M3 10h18M8 14h3M8 17h6"></path>
+                            </svg>
+                        </span>
+                        <span>Room availability</span>
                     </div>
-
-                    <div class="col-12">
-                        <label class="form-label" for="studentMessage">Your Enquiry</label>
-                        <textarea class="form-control"
-                                  id="studentMessage"
-                                  rows="5"
-                                  placeholder="How can we help?"
-                                  required></textarea>
-                    </div>
-
-                    <div class="col-12">
-                        <button class="btn btn-primary contact-submit w-100" type="submit">
-                            Send Enquiry
-                        </button>
+                    <div class="contact-topic">
+                        <span class="contact-topic-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z"></path>
+                            </svg>
+                        </span>
+                        <span>Booking questions</span>
                     </div>
                 </div>
-            </form>
 
-            <p id="formMessage" class="contact-message" role="status" aria-live="polite"></p>
+                <a class="contact-instagram-link"
+                   href="https://www.instagram.com/____ravi____.07/"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   aria-label="Visit Instagram profile @____ravi____.07">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <circle cx="18" cy="6" r="0.8"></circle>
+                    </svg>
+                    <span>@____ravi____.07</span>
+                </a>
+
+                <p class="contact-note">Please don’t include passwords or other sensitive information.</p>
+            </div>
+
+            <div class="contact-form-panel">
+                <div class="contact-form-heading">
+                    <h3>Send an enquiry</h3>
+                    <p>Fill in your details to send an enquiry to the site owner.</p>
+                    <p class="contact-demo-note">WhatsApp delivery requires an approved Meta template and Vercel settings.</p>
+                </div>
+
+                <form id="contactForm" class="contact-form">
+                    <div class="contact-honeypot" aria-hidden="true">
+                        <label for="contactWebsite">Website</label>
+                        <input type="text"
+                               id="contactWebsite"
+                               name="website"
+                               tabindex="-1"
+                               autocomplete="off">
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="studentName">Your name</label>
+                            <input class="form-control"
+                                   type="text"
+                                   id="studentName"
+                                   name="name"
+                                   autocomplete="name"
+                                   placeholder="e.g. Ravi Gupta"
+                                   required>
+                        </div>
+
+                        <div class="col-12 col-md-6">
+                            <label class="form-label" for="studentEmail">Email address</label>
+                            <input class="form-control"
+                                   type="email"
+                                   id="studentEmail"
+                                   name="email"
+                                   autocomplete="email"
+                                   placeholder="you@email.com"
+                                   required>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label" for="studentMessage">How can we help?</label>
+                            <textarea class="form-control"
+                                      id="studentMessage"
+                                      name="message"
+                                      rows="4"
+                                      placeholder="Write your question here..."
+                                      required></textarea>
+                        </div>
+
+                        <div class="col-12">
+                            <button class="btn btn-primary contact-submit w-100" type="submit">
+                                <span>Send enquiry</span>
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                <p id="formMessage" class="contact-message" role="status" aria-live="polite"></p>
+            </div>
         </div>
     </div>
 </section>
