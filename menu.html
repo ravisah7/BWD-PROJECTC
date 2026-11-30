@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Menu | Hostel Dekho</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="food-menu-page">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">
+                <span class="navbar-logo" aria-hidden="true">
+                    <span class="navbar-logo-roof"></span>
+                </span>
+                <span>Hostel dekho</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menuNavigation"
+                    aria-controls="menuNavigation" aria-expanded="false"
+                    aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="menuNavigation">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#hostels">Hostels</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="menu.html" aria-current="page">Food Menu</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="food-menu-hero">
+        <div class="container">
+            <span class="food-menu-eyebrow">SAMPLE VEGETARIAN MENU</span>
+            <h1>Weekly Food Menu</h1>
+            <p>A sample breakfast, lunch and dinner plan for all listed hostels.</p>
+        </div>
+    </header>
+
+    <main class="food-menu-main">
+        <div class="container">
+            <section class="food-menu-panel" aria-labelledby="weeklyMenuTitle">
+                <div class="food-menu-panel-heading">
+                    <span class="food-menu-label">MONDAY - SUNDAY</span>
+                    <h2 id="weeklyMenuTitle">Breakfast, Lunch &amp; Dinner</h2>
+                    <p>Rice + Dal is included with lunch each day.</p>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-bordered align-middle food-menu-table">
+                        <thead>
+                            <tr>
+                                <th scope="col">Day</th>
+                                <th scope="col">Breakfast</th>
+                                <th scope="col">Lunch</th>
+                                <th scope="col">Dinner</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th scope="row">Monday</th>
+                                <td>Poha + tea</td>
+                                <td>Rice + Dal + Aloo gobi</td>
+                                <td>Roti + mixed vegetables</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Tuesday</th>
+                                <td>Aloo paratha + curd</td>
+                                <td>Rice + Dal + Seasonal sabzi</td>
+                                <td>Roti + chana masala</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Wednesday</th>
+                                <td>Upma + tea</td>
+                                <td>Rice + Dal + Aloo matar</td>
+                                <td>Roti + dal fry</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Thursday</th>
+                                <td>Idli + sambar</td>
+                                <td>Rice + Dal + Bhindi masala</td>
+                                <td>Roti + paneer curry</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Friday</th>
+                                <td>Vegetable sandwich + tea</td>
+                                <td>Rice + Dal + Cabbage peas</td>
+                                <td>Vegetable pulao + raita</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Saturday</th>
+                                <td>Poori + aloo sabzi</td>
+                                <td>Rice + Dal + Aloo jeera</td>
+                                <td>Roti + mixed vegetables</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">Sunday</th>
+                                <td>Paratha + curd</td>
+                                <td>Rice + Dal + Seasonal vegetables</td>
+                                <td>Khichdi + curd</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="food-menu-note">
+                    This is a sample menu. Actual meals may differ by hostel or day.
+                </p>
+            </section>
+
+            <a class="food-menu-back-link" href="index.html#hostels">Browse hostels</a>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

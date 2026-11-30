@@ -874,60 +874,20 @@ function submitBooking(event) {
 const contactForm = document.getElementById("contactForm");
 
 if (contactForm) {
-    contactForm.addEventListener("submit", async function(event) {
+    contactForm.addEventListener("submit", function(event) {
         event.preventDefault();
         const name = document.getElementById("studentName").value.trim();
         const email = document.getElementById("studentEmail").value.trim();
         const message = document.getElementById("studentMessage").value.trim();
         const status = document.getElementById("formMessage");
-        const submitButton = contactForm.querySelector('button[type="submit"]');
-        const submitLabel = submitButton.querySelector("span");
 
-        if (window.location.protocol === "file:") {
-            status.textContent =
-                "This is a local preview. WhatsApp enquiries work on the deployed Vercel site after setup.";
-            return;
-        }
-
-        submitButton.disabled = true;
-        submitLabel.textContent = "Sending...";
-        status.textContent = "";
-
-        try {
-            const response = await fetch("/api/whatsapp-notify", {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    name: name,
-                    email: email,
-                    message: message,
-                    website: document.getElementById("contactWebsite").value
-                })
-            });
-
-            let result;
-            try {
-                result = await response.json();
-            } catch (error) {
-                throw new Error(
-                    "The WhatsApp service is unavailable. Confirm the Vercel deployment and API setup."
-                );
-            }
-
-            if (!response.ok) {
-                throw new Error(result.error || "Could not send your enquiry.");
-            }
-
-            status.textContent =
-                "Your enquiry was accepted for WhatsApp notification.";
-            contactForm.reset();
-        } catch (error) {
-            console.error("Could not send the contact enquiry.", error);
-            status.textContent = error.message ||
-                "Could not send your enquiry. Please try again later.";
-        } finally {
-            submitButton.disabled = false;
-            submitLabel.textContent = "Send enquiry";
-        }
+        const subject = encodeURIComponent("Hostel Dekho enquiry");
+        const body = encodeURIComponent(
+            "Name: " + name + "\nEmail: " + email + "\n\nMessage:\n" + message
+        );
+        window.location.href =
+            "mailto:ravisah2176@gmail.com?subject=" + subject + "&body=" + body;
+        status.textContent =
+            "Your email app should open with the enquiry. Press Send there to submit it.";
     });
 }
