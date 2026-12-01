@@ -35,12 +35,12 @@ module.exports = async function handler(req, res) {
         return sendError(res, 405, "Only POST requests are supported.");
     }
 
-    const apiKey = process.env.GEMINI_API_KEY;
+    const apiKey = process.env.OPENROUTER_API_KEY;
     if (!apiKey) {
         return sendError(
             res,
             503,
-            "AI is not configured. Set GEMINI_API_KEY in .env.local for local use or in Vercel Environment Variables for deployment."
+            "AI is not configured. Set OPENROUTER_API_KEY in .env.local for local use or in Vercel Environment Variables for deployment."
         );
     }
 
@@ -99,8 +99,8 @@ module.exports = async function handler(req, res) {
             return sendError(res, 400, "A conversation message is empty.");
         }
         history.push({
-            role: turn.role === "assistant" ? "model" : "user",
-            parts: [{ text: text }]
+            role: turn.role,
+            content: text
         });
     }
 
@@ -111,63 +111,80 @@ module.exports = async function handler(req, res) {
         message
     ].join("\n\n");
 
-    let geminiResponse;
+    let openRouterResponse;
     try {
-        geminiResponse = await fetch(
-            "https://generativelanguage.googleapis.com/v1beta/models/" +
-                "gemini-3.8-flash:generateContent",
+        openRouterResponse = await fetch(
+            "https://openrouter.ai/api/v1/chat/completions",
             {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
-                    "x-goog-api-key": apiKey
+                    "Authorization": "Bearer " + apiKey
                 },
                 body: JSON.stringify({
-                    systemInstruction: {
-                        parts: [{ text: systemInstruction }]
-                    },
-                    contents: history.concat({
+                    model: "openrouter/auto",
+                    messages: [
+                        { role: "system", content: systemInstruction }
+                    ].concat(history, {
                         role: "user",
-                        parts: [{ text: currentMessage }]
+                        content: currentMessage
                     }),
-                    generationConfig: {
-                        temperature: 0.4,
-                        maxOutputTokens: 512
-                    }
+                    temperature: 0.4,
+                    max_tokens: 512
                 })
             }
         );
     } catch (error) {
-        console.error("Gemini request could not be completed.", error);
-        return sendError(res, 502, "Could not connect to the AI service. Please try again.");
+        console.error("OpenRouter request could not be completed.", error);
+        return sendError(res, 502, "Could not connect to OpenRouter. Please try again.");
     }
 
     let result;
     try {
-        result = await geminiResponse.json();
+        result = await openRouterResponse.json();
     } catch (error) {
-        console.error("Gemini returned an unreadable response.", error);
+        console.error("OpenRouter returned an unreadable response.", error);
         return sendError(res, 502, "The AI service returned an invalid response.");
     }
 
-    if (!geminiResponse.ok) {
+    if (!openRouterResponse.ok) {
         console.error(
-            "Gemini request failed.",
-            geminiResponse.status,
+            "OpenRouter request failed.",
+            openRouterResponse.status,
             result.error && result.error.message
         );
+        if (openRouterResponse.status === 401 || openRouterResponse.status === 403) {
+            return sendError(
+                res,
+                503,
+                "OpenRouter API key is invalid or not authorized. Check OPENROUTER_API_KEY."
+            );
+        }
+        if (openRouterResponse.status === 402) {
+            return sendError(res, 503, "OpenRouter account credits are insufficient.");
+        }
+        if (openRouterResponse.status === 429 || openRouterResponse.status >= 500) {
+            return sendError(
+                res,
+                503,
+                "AI service abhi busy hai. Thodi der baad phir try karein."
+            );
+        }
         return sendError(res, 502, "The AI service could not answer. Please try again.");
     }
 
-    const reply = result.candidates &&
-        result.candidates[0] &&
-        result.candidates[0].content &&
-        Array.isArray(result.candidates[0].content.parts)
-        ? result.candidates[0].content.parts
-            .map(function(part) { return typeof part.text === "string" ? part.text : ""; })
-            .join("")
-            .trim()
-        : "";
+    const responseContent = result.choices &&
+        result.choices[0] &&
+        result.choices[0].message &&
+        result.choices[0].message.content;
+    const reply = typeof responseContent === "string"
+        ? responseContent.trim()
+        : Array.isArray(responseContent)
+            ? responseContent
+                .map(function(part) { return typeof part.text === "string" ? part.text : ""; })
+                .join("")
+                .trim()
+            : "";
 
     if (!reply) {
         return sendError(res, 502, "The AI service returned an empty answer. Please try again.");

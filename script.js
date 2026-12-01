@@ -1257,9 +1257,11 @@ if (aiAssistantToggle && aiAssistantPanel && aiAssistantClose &&
         } catch (error) {
             console.error("Hostel AI assistant request failed.", error);
             thinkingMessage.remove();
-            const errorMessage = error instanceof Error
-                ? error.message
-                : "AI assistant se connect nahi ho pa raha. Please try again.";
+            const errorMessage = error instanceof TypeError
+                ? "AI server se connection nahi ho pa raha. Is computer par `node dev-server.js` chalayein aur http://127.0.0.1:3000 kholen."
+                : error instanceof Error
+                    ? error.message
+                    : "AI assistant se connect nahi ho pa raha. Please try again.";
             aiAssistantHistory.push({ role: "assistant", text: errorMessage });
             appendAiAssistantMessage("assistant", errorMessage);
         } finally {

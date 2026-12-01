@@ -11,17 +11,18 @@ including Rice + Dal with lunch each day.
 ## AI Hostel Finder
 
 The AI assistant uses a Vercel serverless function at
-`/api/hostel-assistant` and the Google Gemini API. In Vercel project settings,
-add `GEMINI_API_KEY` as an environment variable, then redeploy. Never put the
-Gemini key in browser code or commit it to the repository.
+`/api/hostel-assistant` and OpenRouter's Chat Completions API with its Auto
+Router. In Vercel project settings, add `OPENROUTER_API_KEY` as an environment
+variable, then redeploy. Never put the key in browser code or commit it to the
+repository.
 
 For local development, copy `.env.example` to `.env.local`, replace the
-placeholder with your Gemini API key, and run `node dev-server.js` from the
+placeholder with your OpenRouter API key, and run `node dev-server.js` from the
 project root. Open `http://127.0.0.1:3000`; Live Server and directly opening
-`index.html` do not run the API function. `.env.local` is ignored by Git. For
-production, add the key to Vercel Environment Variables and redeploy; the local
-file is not deployed.
+`index.html` do not run the API function. `.env.local` is ignored by Git. OpenRouter
+usage may consume account credits. For production, add the key to Vercel Environment
+Variables and redeploy; the local file is not deployed.
 
 The assistant sends the student's question, recent chat turns, and public hostel
-listing details to Google Gemini. Avoid entering personal or sensitive
-information. Run the app through Vercel to use the assistant.
+listing details to OpenRouter and its selected model provider. Avoid entering
+personal or sensitive information. Run the app through Vercel to use the assistant.

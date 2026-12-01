@@ -138,7 +138,7 @@ const server = http.createServer(async function(req, res) {
 const port = Number(process.env.PORT) || 3000;
 server.listen(port, "127.0.0.1", function() {
     console.log("Hostel Dekho local server: http://127.0.0.1:" + port);
-    if (!process.env.GEMINI_API_KEY) {
-        console.warn("GEMINI_API_KEY is not set; the AI endpoint will return a configuration error.");
+    if (!process.env.OPENROUTER_API_KEY) {
+        console.warn("OPENROUTER_API_KEY is not set; the AI endpoint will return a configuration error.");
     }
 });
