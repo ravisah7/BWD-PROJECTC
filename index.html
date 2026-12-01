@@ -6,23 +6,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hostel dekho</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=3">
+    <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
     
 <nav class="navbar navbar-dark">
     <div class="container">
-        <button class="navbar-toggler" type="button"
-                data-bs-toggle="collapse" data-bs-target="#menu"
-                aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-        <a class="navbar-brand" href="#">
-            <span class="navbar-logo" aria-hidden="true">
-                <span class="navbar-logo-roof"></span>
-            </span>
-            <span>Hostel dekho</span>
-        </a>
+        <div class="navbar-brand-group">
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse" data-bs-target="#menu"
+                    aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <a class="navbar-brand" href="#">
+                <span class="navbar-logo" aria-hidden="true">
+                    <span class="navbar-logo-roof"></span>
+                </span>
+                <span>Hostel dekho</span>
+            </a>
+        </div>
 
         <div class="navbar-actions">
             <button class="theme-toggle" id="themeToggle" type="button"
@@ -467,12 +469,14 @@
     <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
         <div class="modal-content hostel-modal-content">
             <div class="modal-header hostel-modal-header">
-                <div>
+                <button type="button" class="hostel-modal-back"
+                        data-bs-dismiss="modal" aria-label="Back to hostel list">
+                    <span aria-hidden="true">&larr;</span> Back
+                </button>
+                <div class="hostel-modal-heading">
                     <p class="hostel-modal-eyebrow">HOSTEL DETAILS</p>
                     <h2 class="modal-title" id="modalTitle">Hostel Details</h2>
                 </div>
-                <button type="button" class="btn-close btn-close-white"
-                        data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
 
             <div class="modal-body hostel-modal-body" id="modalBody"></div>
@@ -516,6 +520,17 @@
                 <span class="contact-eyebrow">CONTACT HOSTEL DEKHO</span>
                 <h2 id="contactHeading">Let’s talk about your stay.</h2>
                 <p>Need details before choosing a hostel? Send us your question using the form.</p>
+
+                <div class="contact-team" aria-label="Hostel Dekho founders">
+                    <div class="contact-team-member">
+                        <span>Founder</span>
+                        <strong>Ravi Gupta</strong>
+                    </div>
+                    <div class="contact-team-member">
+                        <span>Co-founder</span>
+                        <strong>Sashikant Kumar</strong>
+                    </div>
+                </div>
 
                 <div class="contact-topics" aria-label="Enquiry topics">
                     <div class="contact-topic">

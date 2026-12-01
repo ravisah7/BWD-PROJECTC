@@ -33,6 +33,14 @@ nav {
     width: 42px;
 }
 
+.navbar-brand-group {
+    align-items: center;
+    display: flex;
+    flex: 0 0 auto;
+    gap: 8px;
+    order: 0;
+}
+
 .navbar .navbar-toggler .navbar-toggler-icon {
     background-image: none !important;
     height: 20px;
@@ -1129,6 +1137,34 @@ button:hover,
     max-width: 390px;
 }
 
+.contact-team {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    display: grid;
+    gap: 10px;
+    margin: 0 0 24px;
+    padding-bottom: 20px;
+    position: relative;
+    z-index: 1;
+}
+
+.contact-team-member {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+}
+
+.contact-team-member span {
+    color: rgba(255, 255, 255, 0.72);
+    font-size: 0.85rem;
+    min-width: 90px;
+}
+
+.contact-team-member strong {
+    color: #FFFFFF;
+    font-size: 0.95rem;
+}
+
 .contact-topics {
     display: grid;
     gap: 12px;
@@ -1382,6 +1418,11 @@ button:hover,
     margin: 0 0 4px;
 }
 
+.hostel-modal-heading {
+    margin-left: auto;
+    text-align: right;
+}
+
 .hostel-modal-header .modal-title {
     color: #FFFFFF;
     font-size: 1.3rem;
@@ -1392,6 +1433,27 @@ button:hover,
 .hostel-modal-header .btn-close {
     margin: 0;
     opacity: 0.9;
+}
+
+.hostel-modal-back {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 999px;
+    color: #FFFFFF;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 0.82rem;
+    gap: 7px;
+    padding: 5px 10px;
+    white-space: nowrap;
+}
+
+.hostel-modal-back:hover,
+.hostel-modal-back:focus-visible {
+    background: rgba(255, 255, 255, 0.24);
+    color: #FFFFFF;
+    transform: none;
 }
 
 .hostel-modal-body {
@@ -1771,8 +1833,8 @@ button:hover,
     align-items: center;
     display: flex;
     gap: 8px;
-    margin-left: 12px;
-    order: 3;
+    margin-left: auto;
+    order: 1;
 }
 
 .navbar .theme-toggle {
