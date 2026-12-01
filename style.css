@@ -246,19 +246,30 @@ header {
 }
 
 .food-menu-back-link {
+    align-items: center;
+    position: absolute;
+    left: 20px;
+    top: 72px;
+    z-index: 10;
+    background: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 999px;
     color: #0F766E;
-    display: block;
+    display: inline-flex;
+    gap: 6px;
     font-weight: 700;
-    margin: 22px auto 0;
-    text-align: center;
+    margin: 20px 0 0;
+    padding: 8px 16px;
     text-decoration: none;
     width: fit-content;
 }
 
 .food-menu-back-link:hover,
 .food-menu-back-link:focus-visible {
+    background: #F0FDFA;
+    border-color: #0F766E;
     color: #0B5B55;
-    text-decoration: underline;
+    text-decoration: none;
 }
 
 /* Search Section */
@@ -1974,4 +1985,43 @@ body.dark-mode .booking-alert {
 
 body.dark-mode .booking-alert::before {
     background: #0F766E;
+}
+
+/* Food menu dark mode */
+body.dark-mode.food-menu-page {
+    background: linear-gradient(135deg, #0B1220 0%, #111D2B 100%);
+}
+
+body.dark-mode .food-menu-main {
+    background: transparent;
+}
+
+body.dark-mode .food-menu-panel {
+    background: #182638;
+    border-color: #344357;
+    box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+}
+
+body.dark-mode .food-menu-table {
+    --bs-table-bg: #101B29;
+    --bs-table-border-color: #344357;
+    --bs-table-color: #D1D9E3;
+}
+
+body.dark-mode .food-menu-table th,
+body.dark-mode .food-menu-table td {
+    background: #182638;
+    border-color: #344357;
+    color: #E2E8F0;
+}
+
+body.dark-mode .food-menu-table tbody th {
+    background: #101B29;
+    color: #5EEAD4;
+}
+
+body.dark-mode .food-menu-back-link {
+    background: #182638;
+    border-color: #344357;
+    color: #5EEAD4;
 }

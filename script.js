@@ -814,6 +814,11 @@ initializeHostelFavorites();
 function initializeThemeToggle() {
     const button = document.getElementById("themeToggle");
     const label = document.getElementById("themeToggleLabel");
+
+    if (!button || !label) {
+        return;
+    }
+
     const icon = button.querySelector(".theme-toggle-icon");
     let isDarkMode = false;
 

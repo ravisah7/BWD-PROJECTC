@@ -24,6 +24,14 @@
                 <span class="navbar-toggler-icon"></span>
             </button>
 
+            <div class="navbar-actions">
+                <button class="theme-toggle" id="themeToggle" type="button"
+                        aria-label="Switch to dark mode" aria-pressed="false">
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                    <span id="themeToggleLabel">Dark mode</span>
+                </button>
+            </div>
+
             <div class="collapse navbar-collapse" id="menuNavigation">
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
@@ -42,6 +50,9 @@
             </div>
         </div>
     </nav>
+    <a class="food-menu-back-link" href="index.html" aria-label="Back to home">
+        <span aria-hidden="true">&larr;</span> Back
+    </a>
 
     <header class="food-menu-hero">
         <div class="container">
@@ -117,10 +128,51 @@
                 </div>
             </section>
 
-            <a class="food-menu-back-link" href="index.html#hostels">Browse hostels</a>
         </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        (function () {
+            const button = document.getElementById("themeToggle");
+            const label = document.getElementById("themeToggleLabel");
+            const icon = button.querySelector(".theme-toggle-icon");
+            let isDarkMode = false;
+
+            try {
+                isDarkMode = window.localStorage.getItem("hostelDekhoTheme") === "dark";
+            } catch (error) {
+                console.error("Could not load the saved color theme.", error);
+            }
+
+            function applyTheme() {
+                document.body.classList.toggle("dark-mode", isDarkMode);
+                document.body.style.colorScheme = isDarkMode ? "dark" : "light";
+                button.setAttribute("aria-pressed", String(isDarkMode));
+                button.setAttribute(
+                    "aria-label",
+                    isDarkMode ? "Switch to light mode" : "Switch to dark mode"
+                );
+                label.textContent = isDarkMode ? "Light mode" : "Dark mode";
+                icon.textContent = isDarkMode ? "☀" : "☾";
+            }
+
+            button.addEventListener("click", function () {
+                isDarkMode = !isDarkMode;
+                applyTheme();
+
+                try {
+                    window.localStorage.setItem(
+                        "hostelDekhoTheme",
+                        isDarkMode ? "dark" : "light"
+                    );
+                } catch (error) {
+                    console.error("Could not save the selected color theme.", error);
+                }
+            });
+
+            applyTheme();
+        })();
+    </script>
 </body>
 </html>
