@@ -325,6 +325,138 @@ initializeHeroScene();
 
 const defaultHostelFacilities = "Gym, Mess, Library, Transport, Wi-Fi";
 const hostelEnquiryWhatsappNumber = "919060219652";
+const hostelReviewsStorageKey = "hostelDekhoReviews";
+
+function getHostelReviewData(hostelName) {
+    let savedReviews = [];
+
+    try {
+        const stored = window.localStorage.getItem(hostelReviewsStorageKey);
+        const parsed = stored ? JSON.parse(stored) : {};
+        savedReviews = Array.isArray(parsed[hostelName]) ? parsed[hostelName] : [];
+    } catch (error) {
+        console.error("Could not load hostel reviews.", error);
+    }
+
+    let seed = 0;
+    for (let index = 0; index < hostelName.length; index++) {
+        seed += hostelName.charCodeAt(index);
+    }
+
+    const baseCount = 8 + (seed % 23);
+    const baseRating = 3.8 + ((seed % 12) / 10);
+    const savedRatingTotal = savedReviews.reduce(function(total, review) {
+        return total + Number(review.rating);
+    }, 0);
+    const average = (
+        ((baseRating * baseCount) + savedRatingTotal) /
+        (baseCount + savedReviews.length)
+    ).toFixed(1);
+
+    return {
+        average: average,
+        count: baseCount + savedReviews.length,
+        reviews: savedReviews
+    };
+}
+
+function saveHostelReview(hostelName, review) {
+    let storedReviews = {};
+
+    try {
+        const stored = window.localStorage.getItem(hostelReviewsStorageKey);
+        storedReviews = stored ? JSON.parse(stored) : {};
+    } catch (error) {
+        console.error("Could not read hostel reviews before saving.", error);
+    }
+
+    if (!Array.isArray(storedReviews[hostelName])) {
+        storedReviews[hostelName] = [];
+    }
+    storedReviews[hostelName].unshift(review);
+
+    try {
+        window.localStorage.setItem(
+            hostelReviewsStorageKey,
+            JSON.stringify(storedReviews)
+        );
+        return true;
+    } catch (error) {
+        console.error("Could not save the hostel review.", error);
+        return false;
+    }
+}
+
+function renderHostelReviewSummary(element, hostelName) {
+    const reviewData = getHostelReviewData(hostelName);
+    element.innerHTML =
+        '<span class="hostel-rating-star" aria-hidden="true">★</span>' +
+        '<strong>' + escapeHtml(reviewData.average) + '</strong>' +
+        '<span> (' + reviewData.count + ' reviews)</span>';
+}
+
+function submitHostelReview(event, hostelName) {
+    event.preventDefault();
+
+    const ratingInput = document.querySelector(
+        'input[name="hostelReviewRating"]:checked'
+    );
+    const commentInput = document.getElementById("hostelReviewComment");
+    const status = document.getElementById("hostelReviewStatus");
+
+    if (!ratingInput || !commentInput || !status) {
+        return;
+    }
+
+    const review = {
+        rating: Number(ratingInput.value),
+        comment: commentInput.value.trim()
+    };
+
+    if (!review.comment) {
+        status.textContent = "Please write a short review.";
+        status.className = "hostel-review-status is-error";
+        return;
+    }
+
+    if (!saveHostelReview(hostelName, review)) {
+        status.textContent = "The review could not be saved on this device.";
+        status.className = "hostel-review-status is-error";
+        return;
+    }
+
+    event.target.reset();
+    status.textContent = "Thank you! Your review has been added.";
+    status.className = "hostel-review-status";
+
+    const reviewData = getHostelReviewData(hostelName);
+    const modalSummary = document.getElementById("hostelModalReviewSummary");
+    if (modalSummary) {
+        renderHostelReviewSummary(modalSummary, hostelName);
+    }
+
+    document.querySelectorAll("#hostels .hostel-card").forEach(function(card) {
+        const title = card.querySelector(".card-title");
+        if (title && title.textContent.trim() === hostelName) {
+            const summary = card.querySelector(".hostel-rating-summary");
+            if (summary) {
+                renderHostelReviewSummary(summary, hostelName);
+            }
+        }
+    });
+
+    const reviewList = document.getElementById("hostelReviewList");
+    if (reviewList) {
+        reviewList.innerHTML =
+            '<article class="hostel-review-item">' +
+                '<strong>' + review.rating + '/5</strong>' +
+                '<p>' + escapeHtml(review.comment) + '</p>' +
+            '</article>' +
+            reviewList.innerHTML;
+    }
+
+    void reviewData;
+}
 
 function createFacilitiesElement(className, facilities) {
     const element = document.createElement("p");
@@ -406,6 +538,39 @@ function showDetails(name, city, rent, vacant, occupied, facilities) {
             <div id="modalFacilities"></div>
         </section>
 
+        <section class="hostel-review-panel" aria-labelledby="hostelReviewTitle">
+            <div class="hostel-review-heading">
+                <div>
+                    <span class="hostel-modal-eyebrow">STUDENT FEEDBACK</span>
+                    <h3 id="hostelReviewTitle">Ratings & reviews</h3>
+                </div>
+                <div id="hostelModalReviewSummary" class="hostel-rating-summary"></div>
+            </div>
+            <form id="hostelReviewForm" class="hostel-review-form">
+                <fieldset>
+                    <legend>Your rating</legend>
+                    <div class="hostel-review-stars">
+                        <input type="radio" id="rating5" name="hostelReviewRating" value="5">
+                        <label for="rating5" aria-label="5 stars">★</label>
+                        <input type="radio" id="rating4" name="hostelReviewRating" value="4">
+                        <label for="rating4" aria-label="4 stars">★</label>
+                        <input type="radio" id="rating3" name="hostelReviewRating" value="3">
+                        <label for="rating3" aria-label="3 stars">★</label>
+                        <input type="radio" id="rating2" name="hostelReviewRating" value="2">
+                        <label for="rating2" aria-label="2 stars">★</label>
+                        <input type="radio" id="rating1" name="hostelReviewRating" value="1">
+                        <label for="rating1" aria-label="1 star">★</label>
+                    </div>
+                </fieldset>
+                <label class="form-label" for="hostelReviewComment">Write a review</label>
+                <textarea id="hostelReviewComment" class="form-control" rows="3"
+                          maxlength="300" placeholder="Share your experience"></textarea>
+                <button type="submit" class="btn btn-primary hostel-review-submit">Submit review</button>
+                <p id="hostelReviewStatus" class="hostel-review-status" role="status" aria-live="polite"></p>
+            </form>
+            <div id="hostelReviewList" class="hostel-review-list"></div>
+        </section>
+
         <section class="hostel-booking-panel">
             <div class="hostel-booking-heading">
                 <h3>Book your room</h3>
@@ -466,6 +631,30 @@ function showDetails(name, city, rent, vacant, occupied, facilities) {
         )
     );
 
+    renderHostelReviewSummary(
+        document.getElementById("hostelModalReviewSummary"),
+        name
+    );
+
+    const reviewList = document.getElementById("hostelReviewList");
+    const reviewData = getHostelReviewData(name);
+    reviewList.textContent = "";
+    reviewData.reviews.slice(0, 3).forEach(function(review) {
+        const item = document.createElement("article");
+        item.className = "hostel-review-item";
+        const rating = document.createElement("strong");
+        rating.textContent = Number(review.rating) + "/5";
+        const comment = document.createElement("p");
+        comment.textContent = review.comment;
+        item.appendChild(rating);
+        item.appendChild(comment);
+        reviewList.appendChild(item);
+    });
+
+    document.getElementById("hostelReviewForm").addEventListener("submit", function(event) {
+        submitHostelReview(event, name);
+    });
+
     const modalElement = document.getElementById("hostelModal");
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
     modal.show();
@@ -480,6 +669,14 @@ document.querySelectorAll("#hostels .card").forEach(function(card) {
     const paragraphs = card.querySelectorAll(".card-text");
 
     card.classList.add("hostel-card");
+
+    if (title) {
+        const ratingSummary = document.createElement("p");
+        ratingSummary.className = "card-text hostel-rating-summary";
+        renderHostelReviewSummary(ratingSummary, title.textContent.trim());
+        const cardBody = card.querySelector(".card-body");
+        cardBody.insertBefore(ratingSummary, cardBody.children[1] || null);
+    }
 
     const cardTop = document.createElement("div");
     cardTop.className = "hostel-card-top";

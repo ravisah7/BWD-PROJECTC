@@ -20,6 +20,46 @@ nav {
     gap: 10px;
 }
 
+.navbar .navbar-toggler {
+    align-items: center;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.38);
+    border-radius: 8px;
+    display: none;
+    height: 42px;
+    justify-content: center;
+    padding: 8px;
+    position: relative;
+    width: 42px;
+}
+
+.navbar .navbar-toggler .navbar-toggler-icon {
+    background-image: none !important;
+    height: 20px;
+    position: relative;
+    width: 24px;
+}
+
+.navbar .navbar-toggler .navbar-toggler-icon::before,
+.navbar .navbar-toggler .navbar-toggler-icon::after {
+    background: #FFFFFF;
+    content: "";
+    height: 2px;
+    left: 0;
+    position: absolute;
+    transition: transform 0.2s ease, top 0.2s ease;
+    width: 24px;
+}
+
+.navbar .navbar-toggler .navbar-toggler-icon::before {
+    box-shadow: 0 7px 0 #FFFFFF, 0 14px 0 #FFFFFF;
+    top: 1px;
+}
+
+.navbar .navbar-toggler .navbar-toggler-icon::after {
+    display: none;
+}
+
 .navbar-logo {
     align-items: flex-end;
     background: #F59E0B;
@@ -906,6 +946,123 @@ button:hover,
     color: #FFFFFF;
 }
 
+.hostel-rating-summary {
+    align-items: center;
+    color: #64748B;
+    display: flex;
+    font-size: 0.82rem;
+    gap: 4px;
+    margin: 2px 0 4px;
+}
+
+.hostel-rating-summary strong {
+    color: #123B5D;
+}
+
+.hostel-rating-star {
+    color: #F59E0B;
+    font-size: 1rem;
+}
+
+.hostel-review-panel {
+    background: #FFFFFF;
+    border: 1px solid #E1ECE9;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    padding: 18px;
+}
+
+.hostel-review-heading {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.hostel-review-heading h3 {
+    color: #123B5D;
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 4px 0 0;
+}
+
+.hostel-review-form fieldset {
+    border: 0;
+    margin-bottom: 10px;
+    padding: 0;
+}
+
+.hostel-review-form legend,
+.hostel-review-form .form-label {
+    color: #334155;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.hostel-review-stars {
+    direction: rtl;
+    display: inline-flex;
+}
+
+.hostel-review-stars input {
+    position: absolute;
+    opacity: 0;
+}
+
+.hostel-review-stars label {
+    color: #CBD5E1;
+    cursor: pointer;
+    font-size: 1.55rem;
+    line-height: 1;
+    padding-right: 3px;
+}
+
+.hostel-review-stars input:checked ~ label,
+.hostel-review-stars label:hover,
+.hostel-review-stars label:hover ~ label {
+    color: #F59E0B;
+}
+
+.hostel-review-form .form-control {
+    border-color: #CBD5E1;
+    border-radius: 9px;
+}
+
+.hostel-review-submit {
+    margin-top: 10px;
+    width: 100%;
+}
+
+.hostel-review-status {
+    color: #0F766E;
+    font-size: 0.82rem;
+    margin: 8px 0 0;
+}
+
+.hostel-review-status.is-error {
+    color: #B91C1C;
+}
+
+.hostel-review-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.hostel-review-item {
+    border-top: 1px solid #E1ECE9;
+    padding-top: 8px;
+}
+
+.hostel-review-item strong {
+    color: #D97706;
+}
+
+.hostel-review-item p {
+    color: #475569;
+    margin: 3px 0 0;
+}
+
 /* Contact Section */
 #contact {
     background:
@@ -1648,6 +1805,7 @@ button:hover,
 
 @media (max-width: 991.98px) {
     .navbar .navbar-toggler {
+        display: flex;
         margin-right: 12px;
         order: 1;
     }
@@ -1963,6 +2121,33 @@ body.dark-mode .hostel-detail-rent {
 
 body.dark-mode .hostel-modal-facilities {
     color: #D1D9E3;
+}
+
+body.dark-mode .hostel-rating-summary,
+body.dark-mode .hostel-review-item p {
+    color: #A8B5C5;
+}
+
+body.dark-mode .hostel-rating-summary strong,
+body.dark-mode .hostel-review-heading h3 {
+    color: #F1F5F9;
+}
+
+body.dark-mode .hostel-review-panel,
+body.dark-mode .hostel-review-item {
+    background: #182638;
+    border-color: #344357;
+}
+
+body.dark-mode .hostel-review-form legend,
+body.dark-mode .hostel-review-form .form-label {
+    color: #D1D9E3;
+}
+
+body.dark-mode .hostel-review-form .form-control {
+    background: #101B29;
+    border-color: #3A4A5E;
+    color: #F1F5F9;
 }
 
 body.dark-mode .hostel-booking-form .form-label {
