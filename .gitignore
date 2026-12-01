@@ -3,3 +3,4 @@ hostel-dekho.db
 .env
 .env.*
 !.env.example
+.vercel

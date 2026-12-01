@@ -22,15 +22,31 @@ nav {
 
 .navbar .navbar-toggler {
     align-items: center;
-    background: transparent;
-    border: 1px solid rgba(255, 255, 255, 0.38);
-    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.34);
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
     display: flex;
-    height: 42px;
+    height: 44px;
     justify-content: center;
-    padding: 8px;
+    padding: 10px;
     position: relative;
-    width: 42px;
+    transition: background-color 0.2s ease, border-color 0.2s ease,
+        box-shadow 0.2s ease, transform 0.2s ease;
+    width: 44px;
+}
+
+.navbar .navbar-toggler:hover,
+.navbar .navbar-toggler:focus-visible,
+.navbar .navbar-toggler[aria-expanded="true"] {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.62);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .navbar-toggler:focus-visible {
+    outline: 3px solid rgba(94, 234, 212, 0.7);
+    outline-offset: 2px;
 }
 
 .navbar-brand-group {
@@ -43,9 +59,9 @@ nav {
 
 .navbar .navbar-toggler .navbar-toggler-icon {
     background-image: none !important;
-    height: 20px;
+    height: 18px;
     position: relative;
-    width: 24px;
+    width: 20px;
 }
 
 .navbar .navbar-toggler .navbar-toggler-icon::before,
@@ -55,8 +71,8 @@ nav {
     height: 2px;
     left: 0;
     position: absolute;
-    transition: transform 0.2s ease, top 0.2s ease;
-    width: 24px;
+    transition: box-shadow 0.2s ease, transform 0.2s ease, top 0.2s ease;
+    width: 20px;
 }
 
 .navbar .navbar-toggler .navbar-toggler-icon::before {
@@ -65,7 +81,17 @@ nav {
 }
 
 .navbar .navbar-toggler .navbar-toggler-icon::after {
-    display: none;
+    top: 8px;
+}
+
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::before {
+    box-shadow: none;
+    top: 8px;
+    transform: rotate(45deg);
+}
+
+.navbar .navbar-toggler[aria-expanded="true"] .navbar-toggler-icon::after {
+    transform: rotate(-45deg);
 }
 
 .navbar-logo {
@@ -239,6 +265,25 @@ header {
     padding: clamp(36px, 6vw, 68px) 0;
 }
 
+.food-menu-selector {
+    margin: 0 auto 20px;
+    max-width: 1100px;
+}
+
+.food-menu-selector label {
+    color: #123B5D;
+    display: block;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.food-menu-selector .form-select {
+    border-color: #C8D9D6;
+    border-radius: 12px;
+    max-width: 520px;
+    padding: 12px 14px;
+}
+
 .food-menu-panel {
     background: #FFFFFF;
     border: 1px solid #D9E8E5;
@@ -284,20 +329,21 @@ header {
     min-width: 190px;
 }
 
-.food-menu-note {
-    background: #FFF7ED;
-    border-left: 3px solid #F59E0B;
-    color: #7C4A03;
-    font-size: 0.88rem;
-    margin: 16px 20px 20px;
-    padding: 10px 12px;
+.food-menu-status {
+    color: #475569;
+    margin: 18px 20px;
+    text-align: center;
+}
+
+.food-menu-status:empty {
+    display: none;
 }
 
 .food-menu-back-link {
     align-items: center;
     position: absolute;
     left: 20px;
-    top: 72px;
+    top: 60px;
     z-index: 10;
     background: #FFFFFF;
     border: 1px solid #D1D5DB;
@@ -306,7 +352,7 @@ header {
     display: inline-flex;
     gap: 6px;
     font-weight: 700;
-    margin: 20px 0 0;
+    margin: 8px 0 0;
     padding: 8px 16px;
     text-decoration: none;
     width: fit-content;
@@ -1515,6 +1561,20 @@ button:hover,
     padding: 20px 26px;
 }
 
+#hostelCompareModal .hostel-modal-header {
+    justify-content: space-between;
+}
+
+#hostelCompareModal .hostel-modal-header .btn-close {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
+#hostelModal .hostel-modal-header .btn-close {
+    flex: 0 0 auto;
+    margin-left: auto;
+}
+
 .hostel-modal-eyebrow {
     color: #FFD18A;
     font-size: 0.68rem;
@@ -1524,8 +1584,8 @@ button:hover,
 }
 
 .hostel-modal-heading {
-    margin-left: auto;
-    text-align: right;
+    margin-left: 0;
+    text-align: left;
 }
 
 .hostel-modal-header .modal-title {
@@ -1578,6 +1638,10 @@ button:hover,
 }
 
 .hostel-detail-location {
+    align-items: center;
+    column-gap: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     min-width: 0;
 }
 
@@ -1586,6 +1650,7 @@ button:hover,
     display: block;
     font-size: 0.68rem;
     font-weight: 800;
+    grid-column: 1 / -1;
     letter-spacing: 0.1em;
     margin-bottom: 5px;
 }
@@ -1597,18 +1662,26 @@ button:hover,
 }
 
 .hostel-directions-link {
+    align-items: center;
+    background: #E8F5F2;
+    border: 1px solid #C8E7DF;
+    border-radius: 999px;
     color: #0F766E;
-    display: inline-block;
+    display: inline-flex;
     font-size: 0.85rem;
     font-weight: 700;
-    margin-top: 6px;
+    justify-content: center;
+    min-height: 44px;
+    padding: 8px 12px;
     text-decoration: none;
+    white-space: nowrap;
 }
 
 .hostel-directions-link:hover,
 .hostel-directions-link:focus-visible {
+    background: #D8EEE8;
+    border-color: #9FD4C8;
     color: #0B5B55;
-    text-decoration: underline;
 }
 
 .hostel-detail-rent {
@@ -1664,6 +1737,50 @@ button:hover,
 
 .hostel-detail-facilities {
     margin-bottom: 20px;
+}
+
+.hostel-detail-food-menu {
+    background: #F8FAFC;
+    border: 1px solid #E1ECE9;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 14px;
+}
+
+.hostel-detail-food-menu h3 {
+    color: #123B5D;
+    font-size: 1rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.hostel-detail-food-menu p {
+    color: #64748B;
+    font-size: 0.82rem;
+    margin: 8px 0 0;
+}
+
+.hostel-food-menu-link {
+    align-items: center;
+    background: #E8F5F2;
+    border: 1px solid #C8E7DF;
+    border-radius: 10px;
+    color: #0F766E;
+    display: flex;
+    font-weight: 800;
+    justify-content: center;
+    min-height: 46px;
+    padding: 10px 14px;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hostel-food-menu-link:hover,
+.hostel-food-menu-link:focus-visible {
+    background: #D8EEE8;
+    border-color: #9FD4C8;
+    color: #0B5B55;
 }
 
 .hostel-detail-facilities h3,
@@ -1874,14 +1991,35 @@ button:hover,
         padding: 16px 18px;
     }
 
+    #hostelModal .hostel-modal-heading {
+        min-width: 0;
+    }
+
+    #hostelModal .hostel-modal-header .btn-close {
+        align-items: center;
+        background-color: rgba(255, 255, 255, 0.14);
+        border-radius: 50%;
+        display: inline-flex;
+        flex: 0 0 44px;
+        height: 44px;
+        justify-content: center;
+        padding: 0;
+        width: 44px;
+    }
+
+    #hostelModal .hostel-modal-header .modal-title {
+        font-size: 1.15rem;
+        overflow-wrap: anywhere;
+    }
+
     .hostel-modal-body {
-        padding: 16px;
+        padding: 14px;
     }
 
     .hostel-detail-overview {
         align-items: stretch;
         flex-direction: column;
-        gap: 12px;
+        gap: 10px;
         padding: 14px;
     }
 
@@ -1894,12 +2032,24 @@ button:hover,
     }
 
     .hostel-detail-stat {
-        padding: 10px 6px;
+        padding: 10px 5px;
     }
 
     .hostel-detail-stat span,
     .hostel-detail-stat small {
-        font-size: 0.68rem;
+        font-size: 0.72rem;
+    }
+
+    .hostel-review-heading {
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .hostel-review-submit,
+    .hostel-booking-submit,
+    .hostel-whatsapp-link,
+    .hostel-food-menu-link {
+        min-height: 48px;
     }
 
     .hostel-booking-panel {
@@ -1973,7 +2123,7 @@ button:hover,
 @media (max-width: 991.98px) {
     .navbar .navbar-toggler {
         display: flex;
-        margin-right: 12px;
+        margin-right: 10px;
         order: 1;
     }
 
@@ -1986,15 +2136,114 @@ button:hover,
         order: 4;
     }
 
+    .navbar .navbar-collapse .navbar-nav {
+        background: rgba(255, 255, 255, 0.07);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        gap: 4px;
+        margin-top: 12px;
+        padding: 8px;
+    }
+
+    .navbar .navbar-collapse .nav-link {
+        border-radius: 10px;
+        color: #E2E8F0;
+        min-height: 44px;
+        opacity: 1;
+        padding: 11px 14px;
+        transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .navbar .navbar-collapse .nav-link:hover,
+    .navbar .navbar-collapse .nav-link:focus-visible {
+        background: rgba(255, 255, 255, 0.12);
+        color: #FFFFFF;
+    }
+
     .navbar-actions {
         margin-left: auto;
         order: 3;
     }
 }
 
+@media (max-width: 575.98px) {
+    .navbar .navbar-toggler {
+        margin-right: 8px;
+    }
+
+    .navbar-brand-group {
+        gap: 6px;
+    }
+
+    .navbar-brand {
+        font-size: 1.1rem;
+        gap: 6px;
+    }
+
+    .navbar-logo {
+        height: 30px;
+        width: 30px;
+    }
+
+    .navbar .theme-toggle {
+        height: 44px;
+        justify-content: center;
+        min-width: 100px;
+        padding: 0 10px;
+    }
+
+    .navbar .theme-toggle #themeToggleLabel {
+        display: inline;
+        font-size: 0.68rem;
+        white-space: nowrap;
+    }
+}
+
+@media (max-width: 360px) {
+    .navbar .navbar-toggler {
+        margin-right: 4px;
+    }
+
+    .navbar-brand-group {
+        gap: 4px;
+    }
+
+    .navbar-brand {
+        font-size: 0.82rem;
+        gap: 4px;
+    }
+
+    .navbar-logo {
+        height: 28px;
+        width: 28px;
+    }
+
+    .navbar .theme-toggle {
+        min-width: 86px;
+        padding: 0 6px;
+    }
+
+    .navbar .theme-toggle #themeToggleLabel {
+        font-size: 0.62rem;
+    }
+}
+
 body.dark-mode {
     background: linear-gradient(135deg, #0B1220 0%, #111D2B 100%);
     color: #E2E8F0;
+}
+
+body.dark-mode nav.navbar {
+    background-color: #0D1B2A !important;
+    border-bottom: 1px solid rgba(94, 234, 212, 0.16);
+}
+
+body.dark-mode header {
+    background: linear-gradient(120deg, #10383A 0%, #142A45 100%);
+}
+
+body.dark-mode #hero3d {
+    opacity: 0.28;
 }
 
 body.dark-mode .search {
@@ -2323,16 +2572,52 @@ body.dark-mode .hostel-booking-heading p {
 body.dark-mode .hostel-detail-location strong,
 body.dark-mode .hostel-detail-stat strong,
 body.dark-mode .hostel-detail-facilities h3,
+body.dark-mode .hostel-detail-food-menu h3,
 body.dark-mode .hostel-booking-heading h3 {
     color: #F1F5F9;
 }
 
-body.dark-mode .hostel-directions-link {
+body.dark-mode .hostel-detail-food-menu {
+    background: #182638;
+    border-color: #344357;
+}
+
+body.dark-mode .hostel-detail-food-menu p {
+    color: #A8B5C5;
+}
+
+body.dark-mode .hostel-food-menu-link {
+    background: #10352F;
+    border-color: #21644D;
     color: #5EEAD4;
+}
+
+body.dark-mode .hostel-food-menu-link:hover,
+body.dark-mode .hostel-food-menu-link:focus-visible {
+    background: #16483F;
+    border-color: #32816C;
+    color: #99F6E4;
+}
+
+body.dark-mode .hostel-directions-link {
+    background: #10352F;
+    border-color: #21644D;
+    color: #5EEAD4;
+}
+
+body.dark-mode .hostel-directions-link:hover,
+body.dark-mode .hostel-directions-link:focus-visible {
+    background: #16483F;
+    border-color: #32816C;
+    color: #99F6E4;
 }
 
 body.dark-mode .hostel-detail-rent {
     background: #102E35;
+}
+
+body.dark-mode .hostel-detail-rent strong {
+    color: #5EEAD4;
 }
 
 body.dark-mode .hostel-modal-facilities {
@@ -2397,6 +2682,16 @@ body.dark-mode .food-menu-main {
     background: transparent;
 }
 
+body.dark-mode .food-menu-selector label {
+    color: #E2E8F0;
+}
+
+body.dark-mode .food-menu-selector .form-select {
+    background-color: #101B29;
+    border-color: #344357;
+    color: #E2E8F0;
+}
+
 body.dark-mode .food-menu-panel {
     background: #182638;
     border-color: #344357;
@@ -2419,6 +2714,10 @@ body.dark-mode .food-menu-table td {
 body.dark-mode .food-menu-table tbody th {
     background: #101B29;
     color: #5EEAD4;
+}
+
+body.dark-mode .food-menu-status {
+    color: #D1D9E3;
 }
 
 body.dark-mode .food-menu-back-link {

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Food Menu | Hostel Dekho</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=13">
 </head>
 <body class="food-menu-page">
     <nav class="navbar navbar-dark">
@@ -60,21 +60,28 @@
 
     <header class="food-menu-hero">
         <div class="container">
-            <span class="food-menu-eyebrow">SAMPLE VEGETARIAN MENU</span>
-            <h1>Weekly Food Menu</h1>
-            <p>A sample breakfast, lunch and dinner plan for all listed hostels.</p>
+            <span class="food-menu-eyebrow">SAMPLE HOSTEL MENUS</span>
+            <h1>Hostel-wise Weekly Food Menu</h1>
+            <p>Choose a hostel to view its weekly menu.</p>
         </div>
     </header>
 
     <main class="food-menu-main">
         <div class="container">
+            <div class="food-menu-selector">
+                <label for="hostelMenuSelect">Choose a hostel</label>
+                <select class="form-select" id="hostelMenuSelect">
+                    <option value="">Select a hostel</option>
+                </select>
+            </div>
+
             <section class="food-menu-panel" aria-labelledby="weeklyMenuTitle">
                 <div class="food-menu-panel-heading">
                     <span class="food-menu-label">MONDAY - SUNDAY</span>
-                    <h2 id="weeklyMenuTitle">Breakfast, Lunch &amp; Dinner</h2>
-                    <p>Rice + Dal is included with lunch each day.</p>
+                    <h2 id="weeklyMenuTitle">Choose a hostel</h2>
+                    <p id="weeklyMenuSubtitle">Select a hostel to see its sample meals.</p>
                 </div>
-                <div class="table-responsive">
+                <div class="table-responsive" id="weeklyMenuTable" hidden>
                     <table class="table table-bordered align-middle food-menu-table">
                         <thead>
                             <tr>
@@ -84,59 +91,126 @@
                                 <th scope="col">Dinner</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <tr>
-                                <th scope="row">Monday</th>
-                                <td>Poha + tea</td>
-                                <td>Rice + Dal + Aloo gobi</td>
-                                <td>Roti + mixed vegetables</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Tuesday</th>
-                                <td>Aloo paratha + curd</td>
-                                <td>Rice + Dal + Seasonal sabzi</td>
-                                <td>Roti + chana masala</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Wednesday</th>
-                                <td>Upma + tea</td>
-                                <td>Rice + Dal + Aloo matar</td>
-                                <td>Roti + dal fry</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Thursday</th>
-                                <td>Idli + sambar</td>
-                                <td>Rice + Dal + Bhindi masala</td>
-                                <td>Roti + paneer curry</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Friday</th>
-                                <td>Vegetable sandwich + tea</td>
-                                <td>Rice + Dal + Cabbage peas</td>
-                                <td>Vegetable pulao + raita</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Saturday</th>
-                                <td>Poori + aloo sabzi</td>
-                                <td>Rice + Dal + Aloo jeera</td>
-                                <td>Roti + mixed vegetables</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">Sunday</th>
-                                <td>Paratha + curd</td>
-                                <td>Rice + Dal + Seasonal vegetables</td>
-                                <td>Khichdi + curd</td>
-                            </tr>
-                        </tbody>
+                        <tbody id="weeklyMenuRows"></tbody>
                     </table>
                 </div>
+                <p class="food-menu-status" id="foodMenuStatus" role="status" aria-live="polite">
+                    Select a hostel to view its menu.
+                </p>
             </section>
 
         </div>
     </main>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="hostel-menus.js?v=2"></script>
     <script>
+        (function () {
+            const menuSelect = document.getElementById("hostelMenuSelect");
+            const menuTitle = document.getElementById("weeklyMenuTitle");
+            const menuSubtitle = document.getElementById("weeklyMenuSubtitle");
+            const menuTable = document.getElementById("weeklyMenuTable");
+            const menuRows = document.getElementById("weeklyMenuRows");
+            const menuStatus = document.getElementById("foodMenuStatus");
+            const menuCatalog = window.hostelMenus;
+            const menuStyles = window.hostelMenuStyles;
+            const days = [
+                "Monday", "Tuesday", "Wednesday", "Thursday",
+                "Friday", "Saturday", "Sunday"
+            ];
+
+            if (!menuCatalog || typeof menuCatalog !== "object" ||
+                !menuStyles || typeof menuStyles !== "object") {
+                console.error("Hostel menu data could not be loaded.");
+                menuStatus.textContent = "Hostel menus could not be loaded. Please refresh the page.";
+                return;
+            }
+
+            function normalizeName(value) {
+                return value.trim().replace(/\s+/g, " ").toLowerCase();
+            }
+
+            const hostelNames = Object.keys(menuCatalog);
+            hostelNames.forEach(function (hostelName) {
+                const option = document.createElement("option");
+                option.value = hostelName;
+                option.textContent = hostelName;
+                menuSelect.appendChild(option);
+            });
+
+            function renderMenu(hostelName, updateUrl) {
+                menuRows.replaceChildren();
+                menuTable.hidden = true;
+
+                if (!hostelName) {
+                    menuTitle.textContent = "Choose a hostel";
+                    menuSubtitle.textContent = "Select a hostel to see its sample meals.";
+                    menuStatus.textContent = "Select a hostel to view its menu.";
+                    return;
+                }
+
+                const matchingHostel = hostelNames.find(function (candidate) {
+                    return normalizeName(candidate) === normalizeName(hostelName);
+                });
+                if (!matchingHostel) {
+                    menuSelect.value = "";
+                    menuTitle.textContent = "Menu not found";
+                    menuSubtitle.textContent = "Choose a hostel from the list.";
+                    menuStatus.textContent = "There is no menu for that hostel.";
+                    return;
+                }
+
+                const menu = menuCatalog[matchingHostel];
+                const menuStyle = menuStyles[matchingHostel];
+                if (!Array.isArray(menu) || menu.length !== days.length ||
+                    typeof menuStyle !== "string" || !menuStyle.trim() ||
+                    menu.some(function (meals) {
+                        return !Array.isArray(meals) || meals.length !== 3 ||
+                            meals.some(function (meal) {
+                                return typeof meal !== "string" || !meal.trim();
+                            });
+                    })) {
+                    console.error("The sample menu is invalid for " + matchingHostel + ".");
+                    menuTitle.textContent = "Menu unavailable";
+                    menuSubtitle.textContent = "Please try selecting this hostel again.";
+                    menuStatus.textContent = "The menu data is incomplete.";
+                    return;
+                }
+
+                menuSelect.value = matchingHostel;
+                menuTitle.textContent = matchingHostel + " - Weekly Menu";
+                menuSubtitle.textContent = "Sample style: " + menuStyle + ".";
+                days.forEach(function (day, index) {
+                    const row = document.createElement("tr");
+                    [day].concat(menu[index]).forEach(function (value, cellIndex) {
+                        const cell = document.createElement(cellIndex === 0 ? "th" : "td");
+                        if (cellIndex === 0) {
+                            cell.scope = "row";
+                        }
+                        cell.textContent = value;
+                        row.appendChild(cell);
+                    });
+                    menuRows.appendChild(row);
+                });
+
+                menuTable.hidden = false;
+                menuStatus.textContent = "";
+                if (updateUrl) {
+                    window.history.replaceState(
+                        null,
+                        "",
+                        window.location.pathname + "?hostel=" + encodeURIComponent(matchingHostel)
+                    );
+                }
+            }
+
+            const requestedHostel = new URLSearchParams(window.location.search).get("hostel");
+            menuSelect.addEventListener("change", function () {
+                renderMenu(menuSelect.value, true);
+            });
+            renderMenu(requestedHostel, false);
+        })();
+
         (function () {
             const button = document.getElementById("themeToggle");
             const label = document.getElementById("themeToggleLabel");

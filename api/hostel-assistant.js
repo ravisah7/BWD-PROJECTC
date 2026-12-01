@@ -40,7 +40,7 @@ module.exports = async function handler(req, res) {
         return sendError(
             res,
             503,
-            "AI is not configured. Add GEMINI_API_KEY to the Vercel environment variables."
+            "AI is not configured. Set GEMINI_API_KEY in .env.local for local use or in Vercel Environment Variables for deployment."
         );
     }
 
@@ -115,7 +115,7 @@ module.exports = async function handler(req, res) {
     try {
         geminiResponse = await fetch(
             "https://generativelanguage.googleapis.com/v1beta/models/" +
-                "gemini-2.5-flash:generateContent",
+                "gemini-3.8-flash:generateContent",
             {
                 method: "POST",
                 headers: {

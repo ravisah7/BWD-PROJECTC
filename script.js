@@ -555,6 +555,14 @@ function showDetails(name, city, rent, vacant, occupied, facilities) {
             <div id="modalFacilities"></div>
         </section>
 
+        <section class="hostel-detail-food-menu">
+            <h3>Food menu</h3>
+            <a class="hostel-food-menu-link"
+               href="menu.html?hostel=${encodeURIComponent(name.trim())}">
+                View sample weekly menu
+            </a>
+        </section>
+
         <section class="hostel-review-panel" aria-labelledby="hostelReviewTitle">
             <div class="hostel-review-heading">
                 <div>
@@ -1227,7 +1235,7 @@ if (aiAssistantToggle && aiAssistantPanel && aiAssistantClose &&
                 result = await response.json();
             } catch (error) {
                 throw new Error(
-                    "AI API response nahi mila. Vercel deployment aur API route check karein."
+                    "Static Live Server API route nahi chala sakta. Project root se `node dev-server.js` chalayein aur http://127.0.0.1:3000 kholen."
                 );
             }
 
