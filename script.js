@@ -5,6 +5,11 @@ let comparedHostelIds = new Set();
 function applyHostelFilters() {
     const city = document.getElementById("city").value.toLowerCase().trim();
     const type = document.getElementById("hostelType").value;
+    const selectedAmenities = Array.from(
+        document.querySelectorAll('input[name="amenities"]:checked')
+    ).map(function(input) {
+        return input.value.toLowerCase();
+    });
     const hostels = document.querySelectorAll("#hostels .card");
     let found = 0;
 
@@ -15,10 +20,19 @@ function applyHostelFilters() {
 
         const cityMatch = city === "" || location.includes(city);
         const typeMatch = type === "" || hostelType === type;
+        const facilities = (
+            hostel.getAttribute("data-facilities") || defaultHostelFacilities
+        ).split(",").map(function(facility) {
+            return facility.trim().toLowerCase();
+        });
+        const amenitiesMatch = selectedAmenities.every(function(amenity) {
+            return facilities.includes(amenity);
+        });
 
         const column = hostel.closest(".col-md-4");
 
-        if (cityMatch && typeMatch && (!showSavedHostels || isFavorite)) {
+        if (cityMatch && typeMatch && amenitiesMatch &&
+            (!showSavedHostels || isFavorite)) {
             hostel.style.display = "";
             if (column) {
                 column.style.display = "";
@@ -32,7 +46,8 @@ function applyHostelFilters() {
         }
     });
 
-    const filterActive = city !== "" || type !== "" || showSavedHostels;
+    const filterActive = city !== "" || type !== "" ||
+        selectedAmenities.length > 0 || showSavedHostels;
     if (!filterActive) {
         document.getElementById("message").innerText = "";
     } else if (found === 0 && showSavedHostels && favoriteHostelIds.size === 0 &&
@@ -59,12 +74,14 @@ function searchHostel(event) {
 document.getElementById("clearHostelSearch").addEventListener("click", function() {
     document.getElementById("city").value = "";
     document.getElementById("hostelType").value = "";
-    document.querySelectorAll("#hostels .card").forEach(function(card) {
-        card.style.display = "";
-        const column = card.closest(".col-md-4");
-        if (column) column.style.display = "";
+    document.querySelectorAll('input[name="amenities"]').forEach(function(input) {
+        input.checked = false;
     });
-    document.getElementById("message").innerText = "";
+    applyHostelFilters();
+});
+
+document.querySelectorAll('input[name="amenities"]').forEach(function(input) {
+    input.addEventListener("change", applyHostelFilters);
 });
 
 function initializeHeroScene() {
@@ -1091,5 +1108,156 @@ if (contactForm) {
             "mailto:ravisah2176@gmail.com?subject=" + subject + "&body=" + body;
         status.textContent =
             "Your email app should open with the enquiry. Press Send there to submit it.";
+    });
+}
+
+const aiAssistantToggle = document.getElementById("aiAssistantToggle");
+const aiAssistantPanel = document.getElementById("aiAssistantPanel");
+const aiAssistantClose = document.getElementById("aiAssistantClose");
+const aiAssistantForm = document.getElementById("aiAssistantForm");
+const aiAssistantInput = document.getElementById("aiAssistantInput");
+const aiAssistantSend = document.getElementById("aiAssistantSend");
+const aiAssistantMessages = document.getElementById("aiAssistantMessages");
+const aiAssistantHistory = [];
+
+function appendAiAssistantMessage(role, text, extraClass) {
+    const message = document.createElement("article");
+    message.className = "ai-assistant-message " +
+        (role === "user" ? "is-user" : "is-assistant");
+    if (extraClass) {
+        message.classList.add(extraClass);
+    }
+    message.textContent = text;
+    aiAssistantMessages.appendChild(message);
+    aiAssistantMessages.scrollTop = aiAssistantMessages.scrollHeight;
+    return message;
+}
+
+function getAiAssistantHostels() {
+    return Array.from(document.querySelectorAll("#hostels .hostel-card")).map(
+        function(card) {
+            const title = card.querySelector(".card-title");
+            const location = card.querySelector(".hostel-location");
+            const rent = card.querySelector(".hostel-rent");
+            const facilities = card.querySelector(".hostel-facilities");
+
+            return {
+                name: title ? title.textContent.trim() : "",
+                location: location
+                    ? location.textContent.replace(/^Location:\s*/i, "").trim()
+                    : "",
+                type: card.getAttribute("data-type") === "girl"
+                    ? "Girls Hostel"
+                    : "Boys Hostel",
+                rent: rent ? rent.textContent.trim() : "",
+                available: Number(card.getAttribute("data-vacant")),
+                facilities: facilities
+                    ? facilities.textContent.replace(/^Facilities:\s*/i, "").trim()
+                    : ""
+            };
+        }
+    );
+}
+
+if (aiAssistantToggle && aiAssistantPanel && aiAssistantClose &&
+    aiAssistantForm && aiAssistantInput && aiAssistantSend && aiAssistantMessages) {
+    function setAiAssistantOpen(isOpen) {
+        aiAssistantPanel.hidden = !isOpen;
+        aiAssistantToggle.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) {
+            aiAssistantInput.focus();
+        } else {
+            aiAssistantToggle.focus();
+        }
+    }
+
+    aiAssistantToggle.addEventListener("click", function() {
+        setAiAssistantOpen(aiAssistantPanel.hidden);
+    });
+
+    aiAssistantClose.addEventListener("click", function() {
+        setAiAssistantOpen(false);
+    });
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape" && !aiAssistantPanel.hidden) {
+            setAiAssistantOpen(false);
+        }
+    });
+
+    document.querySelectorAll("[data-ai-prompt]").forEach(function(button) {
+        button.addEventListener("click", function() {
+            aiAssistantInput.value = button.dataset.aiPrompt;
+            aiAssistantForm.requestSubmit();
+        });
+    });
+
+    aiAssistantForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+        const message = aiAssistantInput.value.trim();
+        if (!message) {
+            return;
+        }
+
+        aiAssistantInput.value = "";
+        aiAssistantHistory.push({ role: "user", text: message });
+        appendAiAssistantMessage("user", message);
+
+        const thinkingMessage = appendAiAssistantMessage(
+            "assistant",
+            "Soch raha hoon...",
+            "is-thinking"
+        );
+        aiAssistantInput.disabled = true;
+        aiAssistantSend.disabled = true;
+
+        try {
+            const response = await fetch("/api/hostel-assistant", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    message: message,
+                    hostels: getAiAssistantHostels(),
+                    history: aiAssistantHistory.slice(0, -1).slice(-8)
+                })
+            });
+
+            let result;
+            try {
+                result = await response.json();
+            } catch (error) {
+                throw new Error(
+                    "AI API response nahi mila. Vercel deployment aur API route check karein."
+                );
+            }
+
+            if (!response.ok) {
+                throw new Error(
+                    result && typeof result.error === "string"
+                        ? result.error
+                        : "AI service abhi available nahi hai."
+                );
+            }
+
+            if (!result || typeof result.reply !== "string" || !result.reply.trim()) {
+                throw new Error("AI service ne valid answer nahi diya.");
+            }
+
+            thinkingMessage.remove();
+            aiAssistantHistory.push({ role: "assistant", text: result.reply });
+            appendAiAssistantMessage("assistant", result.reply);
+        } catch (error) {
+            console.error("Hostel AI assistant request failed.", error);
+            thinkingMessage.remove();
+            const errorMessage = error instanceof Error
+                ? error.message
+                : "AI assistant se connect nahi ho pa raha. Please try again.";
+            aiAssistantHistory.push({ role: "assistant", text: errorMessage });
+            appendAiAssistantMessage("assistant", errorMessage);
+        } finally {
+            aiAssistantInput.disabled = false;
+            aiAssistantSend.disabled = false;
+            aiAssistantInput.focus();
+        }
     });
 }

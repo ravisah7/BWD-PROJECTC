@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hostel dekho</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
     
@@ -46,6 +46,9 @@
                     <a class="nav-link" href="menu.html">Food Menu</a>
                 </li>
                 <li class="nav-item">
+                    <a class="nav-link" href="#faqs">FAQs</a>
+                </li>
+                <li class="nav-item">
                     <a class="nav-link" href="#contact">Contact</a>
                 </li>
             </ul>
@@ -69,7 +72,7 @@
         <div class="search-heading">
             <span class="search-eyebrow">QUICK HOSTEL FINDER</span>
             <h2 id="searchHeading">Find Your Hostel</h2>
-            <p>Search available hostels by city and hostel type.</p>
+            <p>Search available hostels by city, type and amenities.</p>
         </div>
 
         <form class="search-form" id="hostelSearchForm" onsubmit="searchHostel(event)">
@@ -113,12 +116,41 @@
                             Search
                         </button>
                         <button class="search-clear" id="clearHostelSearch" type="button"
-                                aria-label="Clear city and hostel type">
+                                aria-label="Clear city, hostel type and amenities">
                             Clear
                         </button>
                     </div>
                 </div>
             </div>
+            <fieldset class="amenity-filter-group">
+                <legend class="form-label">Filter by amenities</legend>
+                <div class="amenity-filter-options">
+                    <label class="amenity-filter-option">
+                        <input class="form-check-input" type="checkbox" name="amenities" value="Wi-Fi">
+                        <span>Wi-Fi</span>
+                    </label>
+                    <label class="amenity-filter-option">
+                        <input class="form-check-input" type="checkbox" name="amenities" value="Mess">
+                        <span>Mess</span>
+                    </label>
+                    <label class="amenity-filter-option">
+                        <input class="form-check-input" type="checkbox" name="amenities" value="Gym">
+                        <span>Gym</span>
+                    </label>
+                    <label class="amenity-filter-option">
+                        <input class="form-check-input" type="checkbox" name="amenities" value="Library">
+                        <span>Library</span>
+                    </label>
+                    <label class="amenity-filter-option">
+                        <input class="form-check-input" type="checkbox" name="amenities" value="Transport">
+                        <span>Transport</span>
+                    </label>
+                    <label class="amenity-filter-option">
+                        <input class="form-check-input" type="checkbox" name="amenities" value="Laundry">
+                        <span>Laundry</span>
+                    </label>
+                </div>
+            </fieldset>
             <p id="message" class="search-message" role="status" aria-live="polite"></p>
         </form>
     </div>
@@ -513,6 +545,93 @@
     </div>
 </div>
 
+<section class="faq-section" id="faqs" aria-labelledby="faqHeading">
+    <div class="container">
+        <div class="faq-heading">
+            <span class="search-eyebrow">HOSTEL DEKHO</span>
+            <h2 id="faqHeading">Frequently asked questions</h2>
+            <p>Quick answers to help you choose and enquire about a hostel.</p>
+        </div>
+
+        <div class="accordion faq-accordion" id="hostelFaqAccordion">
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="faqSearchHeading">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqSearch" aria-expanded="true" aria-controls="faqSearch">
+                        How can I find a suitable hostel?
+                    </button>
+                </h3>
+                <div id="faqSearch" class="accordion-collapse collapse show"
+                     aria-labelledby="faqSearchHeading" data-bs-parent="#hostelFaqAccordion">
+                    <div class="accordion-body">
+                        Search by city or area, choose a hostel type, and select amenities such as Wi-Fi, mess or laundry. You can combine filters.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="faqAvailabilityHeading">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqAvailability" aria-expanded="false"
+                            aria-controls="faqAvailability">
+                        How do I check room availability?
+                    </button>
+                </h3>
+                <div id="faqAvailability" class="accordion-collapse collapse"
+                     aria-labelledby="faqAvailabilityHeading" data-bs-parent="#hostelFaqAccordion">
+                    <div class="accordion-body">
+                        Hostel cards show the listed number of available rooms. Please confirm current availability with the hostel before making plans.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="faqFacilitiesHeading">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqFacilities" aria-expanded="false"
+                            aria-controls="faqFacilities">
+                        Where can I see a hostel’s facilities?
+                    </button>
+                </h3>
+                <div id="faqFacilities" class="accordion-collapse collapse"
+                     aria-labelledby="faqFacilitiesHeading" data-bs-parent="#hostelFaqAccordion">
+                    <div class="accordion-body">
+                        Each hostel card and its View Details panel list facilities. Confirm specific facilities with the hostel before booking.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="faqDirectionsHeading">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqDirections" aria-expanded="false"
+                            aria-controls="faqDirections">
+                        How do I get directions to a hostel?
+                    </button>
+                </h3>
+                <div id="faqDirections" class="accordion-collapse collapse"
+                     aria-labelledby="faqDirectionsHeading" data-bs-parent="#hostelFaqAccordion">
+                    <div class="accordion-body">
+                        Open View Details for a hostel and choose Get directions to open its location in Google Maps.
+                    </div>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <h3 class="accordion-header" id="faqContactHeading">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faqContact" aria-expanded="false"
+                            aria-controls="faqContact">
+                        How can I contact Hostel Dekho?
+                    </button>
+                </h3>
+                <div id="faqContact" class="accordion-collapse collapse"
+                     aria-labelledby="faqContactHeading" data-bs-parent="#hostelFaqAccordion">
+                    <div class="accordion-body">
+                        Use the Contact section form to prepare an email. Your email app opens a draft; review it and press Send to contact us.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section id="contact" aria-labelledby="contactHeading">
     <div class="container">
         <div class="contact-card">
@@ -633,6 +752,48 @@
         </div>
     </div>
 </section>
+
+<div class="ai-assistant-widget">
+    <section class="ai-assistant-panel" id="aiAssistantPanel"
+             aria-label="AI Hostel Finder" hidden>
+        <div class="ai-assistant-header">
+            <div>
+                <span>HOSTEL DEKHO</span>
+                <h2>AI Hostel Finder</h2>
+            </div>
+            <button class="ai-assistant-close" id="aiAssistantClose" type="button"
+                    aria-label="Close AI Hostel Finder">&times;</button>
+        </div>
+        <p class="ai-assistant-disclaimer">
+            Your question and public hostel listings are sent to Google Gemini for suggestions.
+            Don’t share personal details. Please verify prices and availability with the hostel.
+        </p>
+        <div class="ai-assistant-messages" id="aiAssistantMessages"
+             role="log" aria-live="polite" aria-relevant="additions">
+            <article class="ai-assistant-message is-assistant">
+                Namaste! Apna city, budget aur preferred facilities batayein. Main listed hostels mein se options suggest karunga.
+            </article>
+        </div>
+        <div class="ai-assistant-suggestions" aria-label="Example questions">
+            <button type="button" data-ai-prompt="Rajkot mein boys hostel suggest karo.">
+                Rajkot hostel
+            </button>
+            <button type="button" data-ai-prompt="Rs. 7000 tak Wi-Fi aur mess wala hostel suggest karo.">
+                Budget + amenities
+            </button>
+        </div>
+        <form class="ai-assistant-form" id="aiAssistantForm">
+            <label class="visually-hidden" for="aiAssistantInput">Ask the hostel assistant</label>
+            <input id="aiAssistantInput" name="message" type="text" maxlength="500"
+                   autocomplete="off" placeholder="City, budget, facilities..." required>
+            <button type="submit" id="aiAssistantSend">Send</button>
+        </form>
+    </section>
+    <button class="ai-assistant-toggle" id="aiAssistantToggle" type="button"
+            aria-expanded="false" aria-controls="aiAssistantPanel">
+        <span aria-hidden="true">✦</span> Ask AI
+    </button>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
