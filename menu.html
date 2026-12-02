@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Browse sample hostel-wise weekly vegetarian food menus on Hostel Dekho.">
     <title>Food Menu | Hostel Dekho</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=22">
@@ -26,8 +27,8 @@
             </div>
 
             <div class="navbar-actions">
-                <a class="login-nav-button" id="menuSignOut" href="#">
-                    <span>Sign out</span>
+                <a class="login-nav-button" id="menuSignOut" href="login.html">
+                    <span>Sign in</span>
                 </a>
                 <button class="theme-toggle" id="themeToggle" type="button"
                         aria-label="Switch to dark mode" aria-pressed="false">
@@ -109,40 +110,48 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
     <script src="hostel-menus.js?v=2"></script>
     <script>
-        fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
-            .then(function(response) {
-                if (!response.ok) {
-                    throw new Error("Could not verify the sign-in session.");
-                }
-                return response.json();
-            })
-            .then(function(result) {
-                if (!result.authenticated) {
-                    window.location.replace("login.html");
-                    return;
-                }
-                document.getElementById("menuSignOut").title =
-                    "Signed in as " + result.user.email;
-            })
-            .catch(function(error) {
-                console.error("Could not verify the sign-in session.", error);
-                window.location.replace("login.html");
-            });
+        (function () {
+            const authLink = document.getElementById("menuSignOut");
+            if (!authLink) {
+                return;
+            }
+            const label = authLink.querySelector("span");
 
-        document.getElementById("menuSignOut").addEventListener("click", function(event) {
-            event.preventDefault();
-            fetch("/api/auth/logout", {
-                method: "POST",
-                credentials: "same-origin"
-            }).then(function(response) {
-                if (!response.ok) {
-                    throw new Error("Could not sign out.");
-                }
-                window.location.replace("login.html");
-            }).catch(function(error) {
-                console.error("Could not sign out.", error);
-            });
-        });
+            fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
+                .then(function(response) {
+                    if (!response.ok) {
+                        return null;
+                    }
+                    return response.json();
+                })
+                .then(function(result) {
+                    if (!result || !result.authenticated || !result.user) {
+                        return;
+                    }
+                    authLink.setAttribute("href", "#");
+                    authLink.title = "Signed in as " + result.user.email;
+                    if (label) {
+                        label.textContent = "Sign out";
+                    }
+                    authLink.addEventListener("click", function(event) {
+                        event.preventDefault();
+                        fetch("/api/auth/logout", {
+                            method: "POST",
+                            credentials: "same-origin"
+                        }).then(function(response) {
+                            if (!response.ok) {
+                                throw new Error("Could not sign out.");
+                            }
+                            window.location.reload();
+                        }).catch(function(error) {
+                            console.error("Could not sign out.", error);
+                        });
+                    });
+                })
+                .catch(function(error) {
+                    console.error("Could not check the sign-in session.", error);
+                });
+        })();
     </script>
     <script>
         (function () {

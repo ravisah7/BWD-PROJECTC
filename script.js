@@ -2,38 +2,7 @@ let showSavedHostels = false;
 let favoriteHostelIds = new Set();
 let comparedHostelIds = new Set();
 
-function requireRegistration() {
-    if (window.location.pathname.endsWith("login.html")) {
-        return;
-    }
-
-    fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
-        .then(function(response) {
-            if (!response.ok) {
-                throw new Error("Could not verify the sign-in session.");
-            }
-            return response.json();
-        })
-        .then(function(result) {
-            if (!result.authenticated) {
-                window.location.replace("login.html");
-                return;
-            }
-            const loginLabel = document.getElementById("loginNavLabel");
-            if (loginLabel && result.user) {
-                document.getElementById("loginNavLink").title =
-                    "Signed in as " + result.user.email;
-            }
-        })
-        .catch(function(error) {
-            console.error("Could not verify the sign-in session.", error);
-            window.location.replace("login.html");
-        });
-}
-
-requireRegistration();
-
-function initializeLoginNavigation() {
+function initializeAccountNavigation() {
     const loginLink = document.getElementById("loginNavLink");
     const loginLabel = document.getElementById("loginNavLabel");
 
@@ -41,26 +10,56 @@ function initializeLoginNavigation() {
         return;
     }
 
-    loginLink.setAttribute("href", "#");
-    loginLink.setAttribute("aria-label", "Sign out");
-    loginLabel.textContent = "Sign out";
-    loginLink.addEventListener("click", function(event) {
-        event.preventDefault();
-        fetch("/api/auth/logout", {
-            method: "POST",
-            credentials: "same-origin"
-        }).then(function(response) {
-            if (!response.ok) {
-                throw new Error("Could not sign out.");
-            }
-            window.location.replace("login.html");
-        }).catch(function(error) {
-            console.error("Could not sign out.", error);
+    function showSignInState() {
+        loginLink.setAttribute("href", "login.html");
+        loginLink.setAttribute("aria-label", "Sign in or create an account");
+        loginLink.removeAttribute("title");
+        loginLabel.textContent = "Sign in";
+    }
+
+    function showSignOutState(user) {
+        loginLink.setAttribute("href", "#");
+        loginLink.setAttribute("aria-label", "Sign out");
+        if (user && user.email) {
+            loginLink.title = "Signed in as " + user.email;
+        }
+        loginLabel.textContent = "Sign out";
+        loginLink.addEventListener("click", function(event) {
+            event.preventDefault();
+            fetch("/api/auth/logout", {
+                method: "POST",
+                credentials: "same-origin"
+            }).then(function(response) {
+                if (!response.ok) {
+                    throw new Error("Could not sign out.");
+                }
+                window.location.reload();
+            }).catch(function(error) {
+                console.error("Could not sign out.", error);
+            });
         });
-    });
+    }
+
+    showSignInState();
+
+    fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
+        .then(function(response) {
+            if (!response.ok) {
+                return null;
+            }
+            return response.json();
+        })
+        .then(function(result) {
+            if (result && result.authenticated && result.user) {
+                showSignOutState(result.user);
+            }
+        })
+        .catch(function(error) {
+            console.error("Could not check the sign-in session.", error);
+        });
 }
 
-initializeLoginNavigation();
+initializeAccountNavigation();
 
 function applyHostelFilters() {
     const city = document.getElementById("city").value.toLowerCase().trim();

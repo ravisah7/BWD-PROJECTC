@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in or create a Hostel Dekho student account.">
     <title>Sign in or Register | Hostel dekho</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=35">
@@ -34,7 +35,7 @@
                     <span class="login-eyebrow" id="authEyebrow">ACCOUNT LOGIN</span>
                     <h2 id="loginHeading">Sign in</h2>
                     <p class="login-subtitle" id="loginSubtitle">
-                        Enter your registered Gmail address to get a secure sign-in code.
+                        Enter your email address to get a secure sign-in code.
                     </p>
 
                     <div class="login-field" id="nameField" hidden>
@@ -53,11 +54,11 @@
                     </div>
 
                     <div class="login-field" id="emailField">
-                        <label for="loginEmail">Gmail address</label>
+                        <label for="loginEmail">Email address</label>
                         <input id="loginEmail" name="email" type="email"
-                               autocomplete="email" placeholder="you@gmail.com"
+                               autocomplete="email" placeholder="name@gmail.com"
                                pattern="[A-Za-z0-9._%+\-]+@gmail\.com"
-                               title="Enter your Gmail address"
+                               title="Enter your email address (Gmail)"
                                maxlength="254" required>
                     </div>
 
@@ -139,7 +140,7 @@
             <button class="login-code-action" id="changeEmail" type="button">
                 <span class="login-code-action-icon" aria-hidden="true">✉</span>
                 <span class="login-code-action-copy">
-                    <strong>Change Gmail</strong>
+                    <strong>Change email</strong>
                     <small>Use another email</small>
                 </span>
             </button>
@@ -191,10 +192,10 @@
             document.getElementById("loginHeading").textContent =
                 isRegister ? "Create account" : "Sign in";
             document.getElementById("loginSubtitle").textContent = isRegister
-                ? "Add your details, create a password, and verify your Gmail."
+                ? "Add your details, create a Hostel Dekho password, and verify your email."
                 : loginMethod === "password"
-                    ? "Enter your Gmail address and password to sign in."
-                    : "Enter your registered Gmail address to get a secure sign-in code.";
+                    ? "Enter your email address and Hostel Dekho password to sign in."
+                    : "Enter your registered email address to get a secure sign-in code.";
             document.getElementById("modeSwitch").textContent = isRegister
                 ? "Sign in"
                 : "Create account";
