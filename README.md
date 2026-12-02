@@ -38,22 +38,16 @@ The password is never saved as plain text: it is hashed with Node.js scrypt.
 Later sign-ins use the Gmail address and password; signing in with an email code
 remains available as an alternative. No Google OAuth client ID is needed.
 
-Local development uses the Git-ignored `data/users.json` file unless
-`DATABASE_URL` is configured. Production uses PostgreSQL through
-`DATABASE_URL`; the `hostel_dekho_users` table is created automatically on the
-first account request. The `hostel_dekho_otp_limits` table is also created
-automatically to enforce email-code request limits across serverless instances.
-Vercel's serverless filesystem is not used for account storage. The database
-role must be allowed to create tables. Local accounts in `data/users.json` are
-not copied to the hosted database.
+Accounts and OTP rate limits are stored in a SQLite database (`hostel-dekho.db`
+locally, ignored by Git) using Node.js's built-in `node:sqlite` module, with no
+external database credentials required. The `hostel_dekho_users` and
+`hostel_dekho_otp_limits` tables are created automatically on the first account
+request. On Vercel serverless deployments, SQLite writes to
+`/tmp/hostel-dekho.db` (ephemeral per serverless instance).
 
-For Vercel, add a PostgreSQL integration from the
-[Vercel Marketplace](https://vercel.com/docs/postgres) (for example,
-[Neon](https://vercel.com/marketplace/neon)), then set `DATABASE_URL` to the
-provider's pooled connection string in the Vercel project environment variables.
-Also set `AUTH_SESSION_SECRET` to
-a random secret of at least 32 characters and configure the SMTP variables
-below for the sending Gmail account. Redeploy after setting the variables.
+For Vercel, set `OPENROUTER_API_KEY`, `AUTH_SESSION_SECRET` (a random secret of
+at least 32 characters), and the SMTP variables below for the sending Gmail
+account, then redeploy.
 For local Gmail SMTP, enable 2-Step Verification on the sending Google account
 and create a Google App Password. Add these settings from `.env.example` to
 `.env.local` (create it from the example only if it does not already exist), then set

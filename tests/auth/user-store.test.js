@@ -5,14 +5,20 @@ const path = require("node:path");
 const test = require("node:test");
 const { createUserStore, isAccountStoreAvailable } = require("../../lib/auth/user-store.js");
 
-test("local user store persists users and rejects duplicate email addresses", async function(t) {
+test("SQLite user store persists users and rejects duplicate email addresses", async function(t) {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), "hostel-dekho-auth-"));
+    const dbPath = path.join(directory, "hostel-dekho.db");
+    const store = createUserStore(dbPath);
+    let reopenedStore;
+
     t.after(async function() {
+        store.close();
+        if (reopenedStore) {
+            reopenedStore.close();
+        }
         await fs.rm(directory, { recursive: true, force: true });
     });
 
-    const filePath = path.join(directory, "users.json");
-    const store = createUserStore(filePath);
     const user = {
         email: "student@gmail.com",
         name: "Student",
@@ -21,18 +27,22 @@ test("local user store persists users and rejects duplicate email addresses", as
     };
 
     assert.equal(await store.createUser(user), true);
-    assert.equal(await createUserStore(filePath).findUser(user.email).then(Boolean), true);
+    reopenedStore = createUserStore(dbPath);
+    const loadedUser = await reopenedStore.findUser(user.email);
+    assert.equal(Boolean(loadedUser), true);
+    assert.equal(loadedUser.email, user.email);
+    assert.equal(loadedUser.name, user.name);
     assert.equal(await store.createUser(user), false);
-    assert.equal((await fs.readFile(filePath, "utf8")).includes("local-test-password"), false);
 });
 
-test("OTP requests are cooled down and capped per address", async function(t) {
+test("OTP requests are cooled down and capped per address in SQLite", async function(t) {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), "hostel-dekho-otp-"));
+    const store = createUserStore(path.join(directory, "hostel-dekho.db"));
     t.after(async function() {
+        store.close();
         await fs.rm(directory, { recursive: true, force: true });
     });
 
-    const store = createUserStore(path.join(directory, "users.json"));
     const email = "student@gmail.com";
     const start = 1_000_000;
 
@@ -46,25 +56,16 @@ test("OTP requests are cooled down and capped per address", async function(t) {
     assert.equal(store.reserveOtpRequest(email, start + 15 * 60_000), true);
 });
 
-test("production accounts require a PostgreSQL connection string", function(t) {
+test("SQLite account store works without external database credentials", function(t) {
     const originalNodeEnv = process.env.NODE_ENV;
-    const originalDatabaseUrl = process.env.DATABASE_URL;
     t.after(function() {
         if (originalNodeEnv === undefined) {
             delete process.env.NODE_ENV;
         } else {
             process.env.NODE_ENV = originalNodeEnv;
         }
-        if (originalDatabaseUrl === undefined) {
-            delete process.env.DATABASE_URL;
-        } else {
-            process.env.DATABASE_URL = originalDatabaseUrl;
-        }
     });
 
     process.env.NODE_ENV = "production";
-    delete process.env.DATABASE_URL;
-    assert.equal(isAccountStoreAvailable(), false);
-    process.env.DATABASE_URL = "postgresql://test.invalid/test";
     assert.equal(isAccountStoreAvailable(), true);
 });

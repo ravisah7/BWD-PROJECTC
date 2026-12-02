@@ -69,7 +69,7 @@ module.exports = async function handler(req, res) {
     }
     if (!userStore.isAccountStoreAvailable()) {
         return res.status(503).json({
-            error: "Email sign-in is not configured. Connect a PostgreSQL database."
+            error: "Email sign-in is temporarily unavailable."
         });
     }
 

@@ -15,7 +15,7 @@ module.exports = async function handler(req, res) {
     }
     if (!userStore.isAccountStoreAvailable()) {
         return res.status(503).json({
-            error: "Password accounts are not configured. Connect a PostgreSQL database."
+            error: "Password accounts are temporarily unavailable."
         });
     }
 

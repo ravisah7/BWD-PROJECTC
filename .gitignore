@@ -1,5 +1,5 @@
 node_modules/
-hostel-dekho.db
+hostel-dekho.db*
 data/
 .env
 .env.*

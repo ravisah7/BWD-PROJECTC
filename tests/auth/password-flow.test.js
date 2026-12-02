@@ -53,9 +53,13 @@ test("Gmail verification creates a password account that can sign in", async fun
         originalEnvironment[key] = process.env[key];
     });
 
+    let testStore;
     t.after(async function() {
         nodemailer.createTransport = originalCreateTransport;
         Object.assign(userStore, originalStore);
+        if (testStore) {
+            testStore.close();
+        }
         smtpKeys.forEach(function(key) {
             if (originalEnvironment[key] === undefined) {
                 delete process.env[key];
@@ -66,7 +70,7 @@ test("Gmail verification creates a password account that can sign in", async fun
         await fs.rm(directory, { recursive: true, force: true });
     });
 
-    const testStore = createUserStore(path.join(directory, "users.json"));
+    testStore = createUserStore(path.join(directory, "hostel-dekho.db"));
     userStore.createUser = testStore.createUser;
     userStore.findUser = testStore.findUser;
     userStore.isAccountStoreAvailable = function() {
