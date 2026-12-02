@@ -7,21 +7,32 @@ const maxRequestBytes = 64 * 1024;
 const staticFiles = new Map([
     ["/", ["index.html", "text/html; charset=utf-8"]],
     ["/index.html", ["index.html", "text/html; charset=utf-8"]],
+    ["/login.html", ["login.html", "text/html; charset=utf-8"]],
     ["/menu.html", ["menu.html", "text/html; charset=utf-8"]],
     ["/hostel-menus.js", ["hostel-menus.js", "text/javascript; charset=utf-8"]],
     ["/script.js", ["script.js", "text/javascript; charset=utf-8"]],
     ["/style.css", ["style.css", "text/css; charset=utf-8"]]
 ]);
 
-try {
-    process.loadEnvFile(path.join(root, ".env.local"));
-} catch (error) {
-    if (error.code !== "ENOENT") {
-        throw error;
+for (const envFile of [".env.local", ".env"]) {
+    try {
+        process.loadEnvFile(path.join(root, envFile));
+    } catch (error) {
+        if (error.code !== "ENOENT") {
+            throw error;
+        }
     }
 }
 
 const hostelAssistant = require(path.join(root, "api", "hostel-assistant.js"));
+const authHandlers = {
+    "/api/auth/send-code": require(path.join(root, "api", "auth", "send-code.js")),
+    "/api/auth/verify-code": require(path.join(root, "api", "auth", "verify-code.js")),
+    "/api/auth/register": require(path.join(root, "api", "auth", "register.js")),
+    "/api/auth/login": require(path.join(root, "api", "auth", "login.js")),
+    "/api/auth/session": require(path.join(root, "api", "auth", "session.js")),
+    "/api/auth/logout": require(path.join(root, "api", "auth", "logout.js"))
+};
 
 function sendJson(res, status, body) {
     res.writeHead(status, {
@@ -106,10 +117,61 @@ async function serveAssistant(req, res) {
     }
 }
 
+async function serveApiHandler(req, res, handler) {
+    if (req.method === "POST") {
+        try {
+            req.body = await readJsonBody(req);
+        } catch (error) {
+            sendJson(res, error.statusCode || 400, { error: error.message });
+            return;
+        }
+    }
+
+    let statusCode = 200;
+    const responseHeaders = {};
+    let responseSent = false;
+    const apiResponse = {
+        setHeader: function(name, value) {
+            responseHeaders[name] = value;
+        },
+        status: function(status) {
+            statusCode = status;
+            return this;
+        },
+        json: function(body) {
+            if (!responseSent) {
+                responseSent = true;
+                res.writeHead(statusCode, Object.assign(
+                    {
+                        "Content-Type": "application/json; charset=utf-8",
+                        "X-Content-Type-Options": "nosniff"
+                    },
+                    responseHeaders
+                ));
+                res.end(JSON.stringify(body));
+            }
+            return this;
+        }
+    };
+
+    try {
+        await handler(req, apiResponse);
+    } catch (error) {
+        console.error("Local authentication API request failed.", error);
+        if (!responseSent) {
+            sendJson(res, 500, { error: "The authentication service encountered an error." });
+        }
+    }
+}
+
 const server = http.createServer(async function(req, res) {
     const requestUrl = new URL(req.url, "http://localhost");
     if (requestUrl.pathname === "/api/hostel-assistant") {
         await serveAssistant(req, res);
+        return;
+    }
+    if (authHandlers[requestUrl.pathname]) {
+        await serveApiHandler(req, res, authHandlers[requestUrl.pathname]);
         return;
     }
 

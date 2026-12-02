@@ -2,6 +2,66 @@ let showSavedHostels = false;
 let favoriteHostelIds = new Set();
 let comparedHostelIds = new Set();
 
+function requireRegistration() {
+    if (window.location.pathname.endsWith("login.html")) {
+        return;
+    }
+
+    fetch("/api/auth/session", { credentials: "same-origin", cache: "no-store" })
+        .then(function(response) {
+            if (!response.ok) {
+                throw new Error("Could not verify the sign-in session.");
+            }
+            return response.json();
+        })
+        .then(function(result) {
+            if (!result.authenticated) {
+                window.location.replace("login.html");
+                return;
+            }
+            const loginLabel = document.getElementById("loginNavLabel");
+            if (loginLabel && result.user) {
+                document.getElementById("loginNavLink").title =
+                    "Signed in as " + result.user.email;
+            }
+        })
+        .catch(function(error) {
+            console.error("Could not verify the sign-in session.", error);
+            window.location.replace("login.html");
+        });
+}
+
+requireRegistration();
+
+function initializeLoginNavigation() {
+    const loginLink = document.getElementById("loginNavLink");
+    const loginLabel = document.getElementById("loginNavLabel");
+
+    if (!loginLink || !loginLabel) {
+        return;
+    }
+
+    loginLink.setAttribute("href", "#");
+    loginLink.setAttribute("aria-label", "Sign out");
+    loginLabel.textContent = "Sign out";
+    loginLink.addEventListener("click", function(event) {
+        event.preventDefault();
+        fetch("/api/auth/logout", {
+            method: "POST",
+            credentials: "same-origin"
+        }).then(function(response) {
+            if (!response.ok) {
+                throw new Error("Could not sign out.");
+            }
+            window.location.replace("login.html");
+        }).catch(function(error) {
+            console.error("Could not sign out.", error);
+        });
+    });
+}
+
+initializeLoginNavigation();
+
 function applyHostelFilters() {
     const city = document.getElementById("city").value.toLowerCase().trim();
     const type = document.getElementById("hostelType").value;

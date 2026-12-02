@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hostel dekho</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="style.css?v=19">
+    <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body>
     
@@ -27,6 +27,10 @@
         </div>
 
         <div class="navbar-actions">
+            <a class="login-nav-button" id="loginNavLink" href="login.html">
+                <span aria-hidden="true">♙</span>
+                <span id="loginNavLabel">Profile</span>
+            </a>
             <button class="theme-toggle" id="themeToggle" type="button"
                     aria-label="Switch to dark mode" aria-pressed="false">
                 <span class="theme-toggle-icon" aria-hidden="true">☾</span>
@@ -762,14 +766,10 @@
             <button class="ai-assistant-close" id="aiAssistantClose" type="button"
                     aria-label="Close AI Hostel Finder">&times;</button>
         </div>
-        <p class="ai-assistant-disclaimer">
-            Your question and public hostel listings are sent to OpenRouter and its selected AI provider for suggestions.
-            Don’t share personal details. Please verify prices and availability with the hostel.
-        </p>
         <div class="ai-assistant-messages" id="aiAssistantMessages"
              role="log" aria-live="polite" aria-relevant="additions">
             <article class="ai-assistant-message is-assistant">
-                Namaste! Apna city, budget aur preferred facilities batayein. Main listed hostels mein se options suggest karunga.
+                Namaste! Hostel search ho ya koi bhi sawaal—poochiye, main aapki madad karunga.
             </article>
         </div>
         <div class="ai-assistant-suggestions" aria-label="Example questions">
@@ -782,8 +782,8 @@
         </div>
         <form class="ai-assistant-form" id="aiAssistantForm">
             <label class="visually-hidden" for="aiAssistantInput">Ask the hostel assistant</label>
-            <input id="aiAssistantInput" name="message" type="text" maxlength="500"
-                   autocomplete="off" placeholder="City, budget, facilities..." required>
+            <input id="aiAssistantInput" name="message" type="text" maxlength="1500"
+                   autocomplete="off" placeholder="Ask anything..." required>
             <button type="submit" id="aiAssistantSend">Send</button>
         </form>
     </section>
@@ -795,7 +795,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.0/three.min.js"></script>
-<script src="script.js?v=16"></script>
+<script src="script.js?v=17"></script>
 
 </body>
 </html>
