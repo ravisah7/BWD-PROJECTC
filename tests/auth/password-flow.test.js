@@ -10,6 +10,7 @@ const sendCode = require("../../api/auth/send-code.js");
 const verifyCode = require("../../api/auth/verify-code.js");
 const register = require("../../api/auth/register.js");
 const login = require("../../api/auth/login.js");
+const { createOtpChallengeToken } = require("../../lib/auth/session-cookie.js");
 
 function createResponse() {
     return {
@@ -36,7 +37,8 @@ test("Gmail verification creates a password account that can sign in", async fun
     const originalStore = {
         createUser: userStore.createUser,
         findUser: userStore.findUser,
-        isAccountStoreAvailable: userStore.isAccountStoreAvailable
+        isAccountStoreAvailable: userStore.isAccountStoreAvailable,
+        reserveOtpRequest: userStore.reserveOtpRequest
     };
     const smtpKeys = [
         "SMTP_HOST",
@@ -70,6 +72,7 @@ test("Gmail verification creates a password account that can sign in", async fun
     userStore.isAccountStoreAvailable = function() {
         return true;
     };
+    userStore.reserveOtpRequest = testStore.reserveOtpRequest;
     process.env.SMTP_HOST = "smtp.gmail.com";
     process.env.SMTP_PORT = "465";
     process.env.SMTP_SECURE = "true";
@@ -103,7 +106,7 @@ test("Gmail verification creates a password account that can sign in", async fun
 
     const otpCookie = sendResponse.headers["Set-Cookie"].split(";")[0];
     const verifyResponse = createResponse();
-    verifyCode({
+    await verifyCode({
         method: "POST",
         headers: { cookie: otpCookie },
         body: { code: verificationCode }
@@ -144,4 +147,53 @@ test("Gmail verification creates a password account that can sign in", async fun
         body: { email: email, password: "not-the-password" }
     }, wrongPasswordResponse);
     assert.equal(wrongPasswordResponse.statusCode, 401);
+
+    const otpEmail = "otp-" + Date.now() + "@gmail.com";
+    await userStore.createUser({
+        email: otpEmail,
+        name: "OTP Student",
+        phone: "1234567890",
+        createdAt: new Date().toISOString(),
+        passwordSalt: "unused",
+        passwordHash: "unused"
+    });
+    const otpSendResponse = createResponse();
+    await sendCode({
+        method: "POST",
+        headers: {},
+        body: { email: otpEmail, mode: "login" }
+    }, otpSendResponse);
+    assert.equal(otpSendResponse.statusCode, 200);
+    const loginOtpCookie = otpSendResponse.headers["Set-Cookie"].split(";")[0];
+    const otpVerifyResponse = createResponse();
+    await verifyCode({
+        method: "POST",
+        headers: { cookie: loginOtpCookie },
+        body: { code: verificationCode }
+    }, otpVerifyResponse);
+    assert.equal(otpVerifyResponse.statusCode, 200);
+    assert.equal(otpVerifyResponse.body.user.email, otpEmail);
+    assert.equal(otpVerifyResponse.body.user.name, "OTP Student");
+
+    const missingAccountResponse = createResponse();
+    await sendCode({
+        method: "POST",
+        headers: {},
+        body: { email: "missing-" + Date.now() + "@gmail.com", mode: "login" }
+    }, missingAccountResponse);
+    assert.equal(missingAccountResponse.statusCode, 404);
+
+    const missingEmail = "missing-" + Date.now() + "@gmail.com";
+    const missingChallenge = createOtpChallengeToken({
+        email: missingEmail,
+        name: "",
+        mode: "login"
+    }, "123456");
+    const missingVerifyResponse = createResponse();
+    await verifyCode({
+        method: "POST",
+        headers: { cookie: "hostel_dekho_otp=" + encodeURIComponent(missingChallenge) },
+        body: { code: "123456" }
+    }, missingVerifyResponse);
+    assert.equal(missingVerifyResponse.statusCode, 401);
 });

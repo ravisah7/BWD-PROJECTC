@@ -41,9 +41,11 @@ remains available as an alternative. No Google OAuth client ID is needed.
 Local development uses the Git-ignored `data/users.json` file unless
 `DATABASE_URL` is configured. Production uses PostgreSQL through
 `DATABASE_URL`; the `hostel_dekho_users` table is created automatically on the
-first account request. Vercel's serverless filesystem is not used for account
-storage. The database role must be allowed to create tables. Local accounts in
-`data/users.json` are not copied to the hosted database.
+first account request. The `hostel_dekho_otp_limits` table is also created
+automatically to enforce email-code request limits across serverless instances.
+Vercel's serverless filesystem is not used for account storage. The database
+role must be allowed to create tables. Local accounts in `data/users.json` are
+not copied to the hosted database.
 
 For Vercel, add a PostgreSQL integration from the
 [Vercel Marketplace](https://vercel.com/docs/postgres) (for example,

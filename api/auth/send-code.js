@@ -2,7 +2,6 @@ const crypto = require("node:crypto");
 const nodemailer = require("nodemailer");
 const {
     createOtpChallengeToken,
-    getOtpChallengeFromRequest,
     otpChallengeCookie
 } = require("../../lib/auth/session-cookie.js");
 const userStore = require("../../lib/auth/user-store.js");
@@ -68,33 +67,34 @@ module.exports = async function handler(req, res) {
             error: "Enter your name and a 10-digit phone number to register."
         });
     }
-    if (mode === "register") {
-        if (!userStore.isAccountStoreAvailable()) {
-            return res.status(503).json({
-                error: "Password accounts are not configured. Connect a PostgreSQL database."
-            });
-        }
-        try {
-            if (await userStore.findUser(email)) {
-                return res.status(409).json({
-                    error: "An account already exists for this Gmail. Sign in instead."
-                });
-            }
-        } catch (error) {
-            console.error("Could not read the account store.", error);
-            return res.status(500).json({
-                error: "Could not check the account right now. Please try again later."
-            });
-        }
+    if (!userStore.isAccountStoreAvailable()) {
+        return res.status(503).json({
+            error: "Email sign-in is not configured. Connect a PostgreSQL database."
+        });
     }
 
-    const previousChallenge = getOtpChallengeFromRequest(req);
-    const now = Math.floor(Date.now() / 1000);
-    if (previousChallenge && previousChallenge.email === email &&
-        now - previousChallenge.issuedAt < 60) {
-        return res.status(429).json({
-            error: "Please wait a minute before requesting another code."
+    let account;
+    try {
+        account = await userStore.findUser(email);
+    } catch (error) {
+        console.error("Could not read the account store.", error);
+        return res.status(500).json({
+            error: "Could not check the account right now. Please try again later."
         });
+    }
+
+    if (mode === "register") {
+        if (account) {
+            return res.status(409).json({
+                error: "An account already exists for this Gmail. Sign in instead."
+            });
+        }
+    } else {
+        if (!account) {
+            return res.status(404).json({
+                error: "No account exists for this Gmail. Create an account first."
+            });
+        }
     }
 
     const smtp = getSmtpConfig();
@@ -104,8 +104,28 @@ module.exports = async function handler(req, res) {
         });
     }
 
+    let requestReserved;
+    try {
+        requestReserved = await userStore.reserveOtpRequest(email, Date.now());
+    } catch (error) {
+        console.error("Could not check the email verification request limit.", error);
+        return res.status(503).json({
+            error: "Email verification is temporarily unavailable. Please try again later."
+        });
+    }
+    if (!requestReserved) {
+        return res.status(429).json({
+            error: "Please wait a minute between codes. A maximum of 5 codes can be sent in 15 minutes."
+        });
+    }
+
     const code = String(crypto.randomInt(100000, 1000000));
-    const user = { email: email, name: name, phone: phone, mode: mode };
+    const user = {
+        email: email,
+        name: mode === "login" ? account.name : name,
+        phone: phone,
+        mode: mode
+    };
     const challenge = createOtpChallengeToken(user, code);
     const transporter = nodemailer.createTransport({
         host: smtp.host,

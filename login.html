@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,6 +9,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="style.css?v=35">
 </head>
+
 <body class="login-page">
     <main class="login-shell">
         <section class="login-card" aria-label="Hostel Dekho account access">
@@ -40,33 +42,27 @@
 
                     <div class="login-field" id="nameField" hidden>
                         <label for="registerName">Full name</label>
-                        <input id="registerName" name="name" type="text"
-                               autocomplete="name" maxlength="80"
-                               placeholder="Your full name">
+                        <input id="registerName" name="name" type="text" autocomplete="name" maxlength="80"
+                            placeholder="Your full name">
                     </div>
 
                     <div class="login-field" id="phoneField" hidden>
                         <label for="registerPhone">Phone number</label>
-                        <input id="registerPhone" name="phone" type="tel"
-                               autocomplete="tel" inputmode="numeric"
-                               pattern="[0-9]{10}" maxlength="10"
-                               placeholder="10-digit mobile number">
+                        <input id="registerPhone" name="phone" type="tel" autocomplete="tel" inputmode="numeric"
+                            pattern="[0-9]{10}" maxlength="10" placeholder="10-digit mobile number">
                     </div>
 
                     <div class="login-field" id="emailField">
                         <label for="loginEmail">Email address</label>
-                        <input id="loginEmail" name="email" type="email"
-                               autocomplete="email" placeholder="name@gmail.com"
-                               pattern="[A-Za-z0-9._%+\-]+@gmail\.com"
-                               title="Enter your email address (Gmail)"
-                               maxlength="254" required>
+                        <input id="loginEmail" name="email" type="email" autocomplete="email"
+                            placeholder="name@gmail.com" pattern="[A-Za-z0-9._%+\-]+@gmail\.com"
+                            title="Enter your email address (Gmail)" maxlength="254" required>
                     </div>
 
                     <div class="login-field" id="passwordField" hidden>
                         <label for="loginPassword">Password</label>
-                        <input id="loginPassword" name="password" type="password"
-                               autocomplete="current-password" minlength="8"
-                               maxlength="128" placeholder="Enter your password">
+                        <input id="loginPassword" name="password" type="password" autocomplete="current-password"
+                            minlength="8" maxlength="128" placeholder="Enter your password">
                         <small class="login-password-hint" id="passwordHint" hidden>
                             Use at least 8 characters. Your password is stored securely as a hash.
                         </small>
@@ -74,8 +70,7 @@
 
                     <div class="login-options" id="loginOptions">
                         <label class="login-remember">
-                            <input type="checkbox" id="rememberLogin"
-                                   aria-describedby="rememberHint">
+                            <input type="checkbox" id="rememberLogin" aria-describedby="rememberHint">
                             <span class="login-remember-copy">
                                 <strong>Keep me signed in</strong>
                                 <small id="rememberHint">Stay signed in on this device for 30 days.</small>
@@ -104,12 +99,11 @@
         </section>
     </main>
 
-    <dialog class="otp-dialog" id="otpDialog" aria-labelledby="otpHeading"
-            aria-describedby="otpSubtitle">
+    <dialog class="otp-dialog" id="otpDialog" aria-labelledby="otpHeading" aria-describedby="otpSubtitle">
         <div class="otp-dialog-header">
             <span class="otp-dialog-icon" aria-hidden="true">✉</span>
             <button class="otp-dialog-close" id="closeOtpDialog" type="button"
-                    aria-label="Close verification dialog">×</button>
+                aria-label="Close verification dialog">×</button>
         </div>
         <span class="login-eyebrow">SECURE EMAIL VERIFICATION</span>
         <h2 id="otpHeading">Check your inbox</h2>
@@ -119,10 +113,8 @@
         <form id="otpForm">
             <div class="login-field">
                 <label for="verificationCode">Verification code</label>
-                <input id="verificationCode" name="code" type="text"
-                       inputmode="numeric" autocomplete="one-time-code"
-                       pattern="[0-9]{6}" maxlength="6"
-                       placeholder="000000" required>
+                <input id="verificationCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code"
+                    pattern="[0-9]{6}" maxlength="6" placeholder="000000" required>
             </div>
             <button class="login-submit" id="verifySubmit" type="submit">
                 Verify and continue
@@ -345,7 +337,7 @@
             }
         }
 
-        authForm.addEventListener("submit", function(event) {
+        authForm.addEventListener("submit", function (event) {
             event.preventDefault();
             if (mode === "register" || loginMethod === "otp") {
                 sendCode();
@@ -354,17 +346,17 @@
             }
         });
 
-        document.getElementById("otpForm").addEventListener("submit", function(event) {
+        document.getElementById("otpForm").addEventListener("submit", function (event) {
             event.preventDefault();
             verifyCode();
         });
 
-        document.getElementById("modeSwitch").addEventListener("click", function(event) {
+        document.getElementById("modeSwitch").addEventListener("click", function (event) {
             event.preventDefault();
             setMode(mode === "register" ? "login" : "register");
         });
 
-        document.getElementById("loginAuthMethod").addEventListener("click", function(event) {
+        document.getElementById("loginAuthMethod").addEventListener("click", function (event) {
             event.preventDefault();
             loginMethod = loginMethod === "password" ? "otp" : "password";
             setMode(mode);
@@ -372,15 +364,15 @@
 
         document.getElementById("resendCode").addEventListener("click", sendCode);
 
-        document.getElementById("changeEmail").addEventListener("click", function() {
+        document.getElementById("changeEmail").addEventListener("click", function () {
             otpDialog.close("change-email");
         });
 
-        document.getElementById("closeOtpDialog").addEventListener("click", function() {
+        document.getElementById("closeOtpDialog").addEventListener("click", function () {
             otpDialog.close("close");
         });
 
-        otpDialog.addEventListener("close", function() {
+        otpDialog.addEventListener("close", function () {
             emailInput.readOnly = false;
             document.getElementById("nameField").hidden = mode !== "register";
             document.getElementById("phoneField").hidden = mode !== "register";
@@ -397,4 +389,5 @@
         setMode(mode);
     </script>
 </body>
+
 </html>

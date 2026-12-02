@@ -26,6 +26,26 @@ test("local user store persists users and rejects duplicate email addresses", as
     assert.equal((await fs.readFile(filePath, "utf8")).includes("local-test-password"), false);
 });
 
+test("OTP requests are cooled down and capped per address", async function(t) {
+    const directory = await fs.mkdtemp(path.join(os.tmpdir(), "hostel-dekho-otp-"));
+    t.after(async function() {
+        await fs.rm(directory, { recursive: true, force: true });
+    });
+
+    const store = createUserStore(path.join(directory, "users.json"));
+    const email = "student@gmail.com";
+    const start = 1_000_000;
+
+    assert.equal(store.reserveOtpRequest(email, start), true);
+    assert.equal(store.reserveOtpRequest(email, start + 30_000), false);
+    assert.equal(store.reserveOtpRequest(email, start + 60_000), true);
+    assert.equal(store.reserveOtpRequest(email, start + 120_000), true);
+    assert.equal(store.reserveOtpRequest(email, start + 180_000), true);
+    assert.equal(store.reserveOtpRequest(email, start + 240_000), true);
+    assert.equal(store.reserveOtpRequest(email, start + 300_000), false);
+    assert.equal(store.reserveOtpRequest(email, start + 15 * 60_000), true);
+});
+
 test("production accounts require a PostgreSQL connection string", function(t) {
     const originalNodeEnv = process.env.NODE_ENV;
     const originalDatabaseUrl = process.env.DATABASE_URL;

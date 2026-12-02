@@ -9,8 +9,9 @@ const {
     registrationVerificationCookie,
     sessionCookie
 } = require("../../lib/auth/session-cookie.js");
+const userStore = require("../../lib/auth/user-store.js");
 
-module.exports = function handler(req, res) {
+module.exports = async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
     if (req.method !== "POST") {
         res.setHeader("Allow", "POST");
@@ -57,7 +58,23 @@ module.exports = function handler(req, res) {
         return res.status(200).json({ registrationVerified: true });
     }
 
-    const user = { email: challenge.email, name: challenge.name || "" };
+    let account;
+    try {
+        account = await userStore.findUser(challenge.email);
+    } catch (error) {
+        console.error("Could not read the account store while verifying sign-in.", error);
+        return res.status(503).json({
+            error: "Sign-in is temporarily unavailable. Please try again later."
+        });
+    }
+    if (!account) {
+        res.setHeader("Set-Cookie", clearOtpChallengeCookie());
+        return res.status(401).json({
+            error: "No account exists for this Gmail. Create an account first."
+        });
+    }
+
+    const user = { email: account.email, name: account.name };
     const remember = Boolean(req.body.remember);
     const token = createSessionToken(user, remember);
     const maxAge = remember ? 60 * 60 * 24 * 30 : undefined;
