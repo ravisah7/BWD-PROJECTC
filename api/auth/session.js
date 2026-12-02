@@ -1,4 +1,4 @@
-const { getSessionFromRequest } = require("./session-cookie.js");
+const { getSessionFromRequest } = require("../../lib/auth/session-cookie.js");
 
 module.exports = function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");

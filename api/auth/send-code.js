@@ -4,8 +4,8 @@ const {
     createOtpChallengeToken,
     getOtpChallengeFromRequest,
     otpChallengeCookie
-} = require("./session-cookie.js");
-const userStore = require("./user-store.js");
+} = require("../../lib/auth/session-cookie.js");
+const userStore = require("../../lib/auth/user-store.js");
 
 function cleanText(value, maxLength) {
     return typeof value === "string"

@@ -1,9 +1,9 @@
 const {
     createSessionToken,
     sessionCookie
-} = require("./session-cookie.js");
-const { verifyPassword } = require("./password.js");
-const userStore = require("./user-store.js");
+} = require("../../lib/auth/session-cookie.js");
+const { verifyPassword } = require("../../lib/auth/password.js");
+const userStore = require("../../lib/auth/user-store.js");
 
 const dummyUser = {
     passwordSalt: Buffer.alloc(16, 1).toString("base64url"),

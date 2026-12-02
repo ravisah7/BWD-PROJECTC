@@ -4,12 +4,12 @@ const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
 const nodemailer = require("nodemailer");
-const userStore = require("./user-store.js");
+const userStore = require("../../lib/auth/user-store.js");
 const { createUserStore } = userStore;
-const sendCode = require("./send-code.js");
-const verifyCode = require("./verify-code.js");
-const register = require("./register.js");
-const login = require("./login.js");
+const sendCode = require("../../api/auth/send-code.js");
+const verifyCode = require("../../api/auth/verify-code.js");
+const register = require("../../api/auth/register.js");
+const login = require("../../api/auth/login.js");
 
 function createResponse() {
     return {

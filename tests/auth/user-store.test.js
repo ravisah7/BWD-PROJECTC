@@ -3,7 +3,7 @@ const fs = require("node:fs/promises");
 const os = require("node:os");
 const path = require("node:path");
 const test = require("node:test");
-const { createUserStore, isAccountStoreAvailable } = require("./user-store.js");
+const { createUserStore, isAccountStoreAvailable } = require("../../lib/auth/user-store.js");
 
 test("local user store persists users and rejects duplicate email addresses", async function(t) {
     const directory = await fs.mkdtemp(path.join(os.tmpdir(), "hostel-dekho-auth-"));

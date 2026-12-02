@@ -1,6 +1,6 @@
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const { hashPassword, verifyPassword } = require("./password.js");
+const { hashPassword, verifyPassword } = require("../../lib/auth/password.js");
 
 test("passwords are stored as verifiable salted hashes, not plain text", async function() {
     const password = "local-test-password";

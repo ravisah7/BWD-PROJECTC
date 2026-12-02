@@ -3,9 +3,9 @@ const {
     createSessionToken,
     getRegistrationVerificationFromRequest,
     sessionCookie
-} = require("./session-cookie.js");
-const { hashPassword } = require("./password.js");
-const userStore = require("./user-store.js");
+} = require("../../lib/auth/session-cookie.js");
+const { hashPassword } = require("../../lib/auth/password.js");
+const userStore = require("../../lib/auth/user-store.js");
 
 module.exports = async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");

@@ -1,7 +1,7 @@
 const {
     clearOtpChallengeCookie,
     clearSessionCookie
-} = require("./session-cookie.js");
+} = require("../../lib/auth/session-cookie.js");
 
 module.exports = function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
