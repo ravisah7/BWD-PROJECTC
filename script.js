@@ -28,11 +28,14 @@ function initializeAccountNavigation() {
             event.preventDefault();
             fetch("/api/auth/logout", {
                 method: "POST",
-                credentials: "same-origin"
+                headers: { "Content-Type": "application/json" },
+                credentials: "same-origin",
+                body: "{}"
             }).then(function(response) {
                 if (!response.ok) {
                     throw new Error("Could not sign out.");
                 }
+                showSignInState();
                 window.location.reload();
             }).catch(function(error) {
                 console.error("Could not sign out.", error);

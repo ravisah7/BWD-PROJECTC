@@ -10,6 +10,7 @@ const sendCode = require("../../api/auth/send-code.js");
 const verifyCode = require("../../api/auth/verify-code.js");
 const register = require("../../api/auth/register.js");
 const login = require("../../api/auth/login.js");
+const logout = require("../../api/auth/logout.js");
 const { createOtpChallengeToken } = require("../../lib/auth/session-cookie.js");
 
 function createResponse() {
@@ -200,4 +201,20 @@ test("Gmail verification creates a password account that can sign in", async fun
         body: { code: "123456" }
     }, missingVerifyResponse);
     assert.equal(missingVerifyResponse.statusCode, 401);
+
+    const logoutResponse = createResponse();
+    logout({
+        method: "POST",
+        headers: {},
+        body: {}
+    }, logoutResponse);
+    assert.equal(logoutResponse.statusCode, 200);
+    assert.equal(logoutResponse.body.authenticated, false);
+    assert.equal(
+        logoutResponse.headers["Set-Cookie"].some(function(cookie) {
+            return cookie.startsWith("hostel_dekho_session=;") &&
+                cookie.includes("Max-Age=0");
+        }),
+        true
+    );
 });

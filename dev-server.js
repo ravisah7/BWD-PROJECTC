@@ -57,6 +57,10 @@ async function readJsonBody(req) {
         requestBody += chunk.toString("utf8");
     }
 
+    if (requestBody.trim() === "") {
+        return {};
+    }
+
     try {
         return JSON.parse(requestBody);
     } catch (error) {

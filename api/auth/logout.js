@@ -1,5 +1,6 @@
 const {
     clearOtpChallengeCookie,
+    clearRegistrationVerificationCookie,
     clearSessionCookie
 } = require("../../lib/auth/session-cookie.js");
 
@@ -12,7 +13,8 @@ module.exports = function handler(req, res) {
 
     res.setHeader("Set-Cookie", [
         clearSessionCookie(),
-        clearOtpChallengeCookie()
+        clearOtpChallengeCookie(),
+        clearRegistrationVerificationCookie()
     ]);
     return res.status(200).json({ authenticated: false });
 };
