@@ -2692,41 +2692,134 @@ button:hover,
     background: #ECFDF5;
 }
 
-@media (max-width: 767.98px) {
-    .login-page {
-        align-items: flex-start;
-        padding: 18px 12px;
-    }
-
+@media (max-width: 900px) {
     .login-card {
-        border-radius: 20px;
+        grid-template-columns: 1fr;
     }
 
     .login-brand-panel {
-        min-height: 300px;
-        padding: 28px;
+        min-height: auto;
+        padding: 28px 32px;
     }
 
     .login-brand-copy {
-        margin-top: 48px;
+        margin-top: 24px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .login-page {
+        align-items: center;
+        padding: 12px;
+    }
+
+    .login-card {
+        border-radius: 18px;
+        box-shadow: 0 16px 40px rgba(18, 59, 93, 0.16);
+    }
+
+    .login-brand-panel {
+        gap: 10px;
+        min-height: auto;
+        padding: 16px 18px;
+    }
+
+    .login-brand {
+        font-size: 1rem;
+        gap: 8px;
+    }
+
+    .login-brand-mark {
+        border-radius: 8px;
+        height: 32px;
+        width: 32px;
+    }
+
+    .login-orbit,
+    .login-welcome-label,
+    .login-benefits {
+        display: none;
+    }
+
+    .login-brand-copy {
+        margin-top: 0;
     }
 
     .login-brand-copy h1 {
-        font-size: 2.25rem;
+        font-size: 1.4rem;
+        line-height: 1.15;
+        margin: 0 0 4px;
     }
 
-    .login-benefits {
-        gap: 8px;
-        margin-top: 20px;
+    .login-brand-copy p {
+        font-size: 0.84rem;
+        line-height: 1.4;
+        max-width: none;
     }
 
     .login-form-panel {
-        padding: 30px 24px;
+        padding: 20px 18px 22px;
+    }
+
+    .login-form-wrap h2 {
+        font-size: 1.5rem;
+        margin: 4px 0;
+    }
+
+    .login-subtitle {
+        font-size: 0.88rem;
+        margin-bottom: 16px;
+    }
+
+    .login-field {
+        margin-bottom: 12px;
+    }
+
+    .login-field label {
+        font-size: 0.84rem;
+        margin-bottom: 5px;
+    }
+
+    .login-field input {
+        font-size: 16px;
+        min-height: 44px;
+        padding: 10px 12px;
+    }
+
+    .login-options {
+        margin: 2px 0 14px;
+    }
+
+    .login-submit {
+        min-height: 46px;
+    }
+
+    .login-mode-switch-wrap {
+        margin-top: 14px;
+        padding-top: 14px;
+    }
+
+    .login-home-link {
+        margin-top: 10px;
     }
 
     .otp-dialog {
         border-radius: 18px;
-        padding: 24px;
+        max-width: calc(100vw - 24px);
+        padding: 20px 18px;
+    }
+
+    .otp-dialog-header {
+        margin-bottom: 12px;
+    }
+
+    .otp-dialog h2 {
+        font-size: 1.4rem;
+    }
+
+    .otp-dialog .login-subtitle {
+        margin-bottom: 14px;
     }
 }
 
