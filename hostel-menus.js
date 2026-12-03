@@ -18,7 +18,8 @@ window.hostelMenuStyles = {
     "Aniket Boys Hostel": "Mithilanchal",
     "Utkarsh Girls Hostel": "Continental vegetarian",
     "NRS Boys Hostel": "Nepali-inspired vegetarian",
-    "Sahu Boys Hostel": "Bengali vegetarian"
+    "Sahu Boys Hostel": "Bengali vegetarian",
+    "Ram Boys Hostel": "Bihari vegetarian"
 };
 
 window.hostelMenus = {
@@ -201,5 +202,14 @@ window.hostelMenus = {
         ["Ghugni + luchi", "Dhokar dalna + basmati rice", "Aloo posto + paratha"],
         ["Panta bhat-style curd rice + bhaja", "Bengali veg thali + chutney", "Kosha-style soya curry + roti"],
         ["Sooji upma + coconut", "Labra khichuri + papad", "Nolen gur payesh + luchi"]
+    ],
+    "Ram Boys Hostel": [
+        ["Sattu paratha + curd", "Litti chokha + tomato chutney", "Bihari kadhi bari + rice"],
+        ["Chura dahi + jaggery", "Chana ghugni + roti", "Aloo chokha + dal + rice"],
+        ["Pua + curd", "Dal pitha + chutney", "Sattu stuffed paratha + seasonal vegetables"],
+        ["Thekua + milk", "Bihari veg tehri + raita", "Lauki badi curry + rice"],
+        ["Sattu cheela + chutney", "Kadhi bari + steamed rice", "Aloo paratha + tomato chutney"],
+        ["Makhana kheer + poori", "Kala chana ghugni + roti", "Litti chokha + baingan bharta"],
+        ["Chura matar + tea", "Bihari thali: dal, bhat, tarkari", "Sattu paratha + chokha"]
     ]
 };

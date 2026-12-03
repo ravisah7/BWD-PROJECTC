@@ -29,32 +29,3 @@ Variables and redeploy; the local file is not deployed.
 The assistant sends the student's question, recent chat turns, and public hostel
 listing details to OpenRouter and its selected model provider. Avoid entering
 personal or sensitive information. Run the app through Vercel to use the assistant.
-
-## Local password accounts and email verification
-
-Creating an account asks for a password and sends a one-time code to the
-provided Gmail address. The account is saved only after the code is verified.
-The password is never saved as plain text: it is hashed with Node.js scrypt.
-Later sign-ins use the Gmail address and password; signing in with an email code
-remains available as an alternative. No Google OAuth client ID is needed.
-
-Accounts and OTP rate limits are stored in a SQLite database (`hostel-dekho.db`
-locally, ignored by Git) using Node.js's built-in `node:sqlite` module, with no
-external database credentials required. The `hostel_dekho_users` and
-`hostel_dekho_otp_limits` tables are created automatically on the first account
-request. On Vercel serverless deployments, SQLite writes to
-`/tmp/hostel-dekho.db` (ephemeral per serverless instance).
-
-For Vercel, set `OPENROUTER_API_KEY`, `AUTH_SESSION_SECRET` (a random secret of
-at least 32 characters), and the SMTP variables below for the sending Gmail
-account, then redeploy.
-For local Gmail SMTP, enable 2-Step Verification on the sending Google account
-and create a Google App Password. Add these settings from `.env.example` to
-`.env.local` (create it from the example only if it does not already exist), then set
-`SMTP_USER` to that account, `SMTP_PASS` to its App Password, and `SMTP_FROM` to
-an allowed sender. Spaces in the 16-character App Password are removed automatically.
-The default SMTP host and port are Gmail's SSL settings.
-Never use your regular Gmail password or commit `.env.local`.
-
-The local server generates a session-signing secret automatically. Start local
-development with `node dev-server.js` and open `http://127.0.0.1:3000`.
