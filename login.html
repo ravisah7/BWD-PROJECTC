@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to Hostel Dekho.">
+    <title>Login | Hostel Dekho</title>
+    <link rel="stylesheet" href="style.css?v=25">
+</head>
+<body class="login-page">
+    <main class="login-screen">
+        <section class="login-card" aria-labelledby="loginHeading">
+            <svg class="login-illustration" viewBox="0 0 140 132" aria-hidden="true">
+                <ellipse cx="70" cy="116" rx="49" ry="10" fill="#0F766E" opacity="0.14"></ellipse>
+                <path d="M24 50 69 24l48 26-47 28L24 50Z" fill="#F59E0B"></path>
+                <path d="M24 50 70 78v34L24 84V50Z" fill="#0F766E"></path>
+                <path d="m70 78 47-28v34l-47 28V78Z" fill="#123B5D"></path>
+                <path d="m24 50 45-26 48 26-47 28L24 50Z" fill="#FBBF63"></path>
+                <path d="m40 51 29-17 30 17-29 17-30-17Z" fill="#FFF4D8"></path>
+                <path d="m47 51 22-13 22 13-21 13-23-13Z" fill="#0F766E"></path>
+                <path d="M34 59v18l12 7V66l-12-7ZM53 70v18l11 7V77l-11-7Z" fill="#D7F3EA"></path>
+                <path d="m78 77 13-8v13l-13 8V77ZM99 64l11-7v13l-11 7V64Z" fill="#8FE0CE"></path>
+                <path d="M72 91v21l12-7V84l-12 7Z" fill="#F6C36A"></path>
+            </svg>
+            <div class="login-heading">
+                <h1 id="loginHeading">Welcome to Hostel Dekho</h1>
+                <p>Find a comfortable place to call home.</p>
+            </div>
+            <form class="login-form" action="index.html" method="get"
+                  onsubmit="event.preventDefault(); window.location.href = this.action;">
+                <label for="visitorName">Your name</label>
+                <input id="visitorName" name="visitorName" type="text" autocomplete="name"
+                       placeholder="Enter your name" required>
+                <button class="login-button" type="submit">Login</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

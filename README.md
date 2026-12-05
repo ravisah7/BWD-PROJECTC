@@ -2,8 +2,10 @@
 
 ## Hostel Dekho
 
-Run `node dev-server.js` and open `http://127.0.0.1:3000` for the full website.
-Opening `index.html` directly gives a static preview without the server-side APIs.
+Run `node dev-server.js` and open `http://127.0.0.1:3000` to see the Login
+page. Enter a name and select Login to open the hostel website. This is a
+name-only entry screen, not password-based authentication. Opening `index.html`
+directly gives a static preview without the server-side APIs.
 Submitting the contact form
 opens a draft email to the site owner in the visitor's default mail app. The
 visitor must review and send the email; the website does not send or store it.
