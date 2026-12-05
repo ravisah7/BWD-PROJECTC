@@ -6,6 +6,7 @@
     <meta name="description" content="Login to Hostel Dekho.">
     <title>Login | Hostel Dekho</title>
     <link rel="stylesheet" href="style.css?v=25">
+    <script src="login-session.js" defer></script>
 </head>
 <body class="login-page">
     <main class="login-screen">
@@ -26,12 +27,12 @@
                 <h1 id="loginHeading">Welcome to Hostel Dekho</h1>
                 <p>Find a comfortable place to call home.</p>
             </div>
-            <form class="login-form" action="index.html" method="get"
-                  onsubmit="event.preventDefault(); window.location.href = this.action;">
+            <form class="login-form" id="loginForm" action="index.html" method="get">
                 <label for="visitorName">Your name</label>
                 <input id="visitorName" name="visitorName" type="text" autocomplete="name"
                        placeholder="Enter your name" required>
                 <button class="login-button" type="submit">Login</button>
+                <p class="login-status" id="loginStatus" role="alert" hidden></p>
             </form>
         </section>
     </main>

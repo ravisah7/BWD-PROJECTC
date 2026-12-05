@@ -7,6 +7,7 @@ const maxRequestBytes = 64 * 1024;
 const staticFiles = new Map([
     ["/", ["login.html", "text/html; charset=utf-8"]],
     ["/login.html", ["login.html", "text/html; charset=utf-8"]],
+    ["/login-session.js", ["login-session.js", "text/javascript; charset=utf-8"]],
     ["/index.html", ["index.html", "text/html; charset=utf-8"]],
     ["/menu.html", ["menu.html", "text/html; charset=utf-8"]],
     ["/hostel-menus.js", ["hostel-menus.js", "text/javascript; charset=utf-8"]],
