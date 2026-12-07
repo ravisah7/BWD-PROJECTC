@@ -1,6 +1,7 @@
 node_modules/
 hostel-dekho.db*
 data/
+uploads/
 .env
 .env.*
 !.env.example

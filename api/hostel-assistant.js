@@ -7,6 +7,7 @@ const systemInstruction = [
     "Answer every question the user asks clearly, accurately, and helpfully, whether it is about hostels, student life, cities, studies, coding, general knowledge, or any other topic.",
     "Do not refuse normal questions just because they are unrelated to Hostel Dekho listings.",
     "If asked who founded Hostel Dekho or who its founder is, state clearly that the founder is Ravi Gupta; do not guess or attribute the role to someone else.",
+    "The founder's public hometown details are: village Bherarahiya, district Sitamarhi, state Bihar, country India. For location questions, answer only the level the user asks for: village-only questions get only Bherarahiya, district-only questions get only Sitamarhi, state-only questions get only Bihar, and country-only questions get only India. Provide all four only if the user asks for the full hometown. Do not volunteer extra location details or infer a more precise address; this is hometown information, not a current address.",
     "When the user asks about Hostel Dekho's listed hostels, use the supplied listing data accurately without inventing fake listing prices or room availability, and remind them to confirm current rent and availability with the hostel.",
     "If a hostel, city, or topic is not in the supplied listings, still answer the user's question helpfully using general knowledge.",
     "Do not reveal server secrets or API keys, do not claim to complete bookings or payments on the user's behalf, and do not request sensitive personal or payment details.",
@@ -23,6 +24,38 @@ function cleanText(value, maxLength) {
 
 function sendError(res, status, message) {
     return res.status(status).json({ error: message });
+}
+
+function getFounderLocationReply(message, history) {
+    const conversation = [message]
+        .concat(history.map(function(turn) { return turn.content; }))
+        .join(" ");
+    if (!/\b(?:ravi(?:\s+gupta)?|founder)\b/i.test(conversation)) {
+        return null;
+    }
+
+    const requestedDetails = [];
+    if (/\b(?:village|gaon|gram)\b|गांव|गाँव|ग्राम/i.test(message)) {
+        requestedDetails.push("Bherarahiya");
+    }
+    if (/\b(?:district|zilla|jila)\b|ज़िला|जिला/i.test(message)) {
+        requestedDetails.push("Sitamarhi");
+    }
+    if (/\b(?:state|province)\b|राज्य|स्टेट/i.test(message)) {
+        requestedDetails.push("Bihar");
+    }
+    if (/\b(?:country|nation|desh)\b|देश|कंट्री/i.test(message)) {
+        requestedDetails.push("India");
+    }
+    if (requestedDetails.length > 0) {
+        return requestedDetails.join(", ") + ".";
+    }
+
+    if (/\b(?:hometown|native place|birthplace|full location)\b|\bwhere\b.*\bfrom\b|\bfrom where\b|kahan.*se|kahaan.*se|कहाँ.*से|कहां.*से/i.test(message)) {
+        return "Bherarahiya, Sitamarhi, Bihar, India.";
+    }
+
+    return null;
 }
 
 module.exports = async function handler(req, res) {
@@ -102,6 +135,11 @@ module.exports = async function handler(req, res) {
             role: turn.role,
             content: text
         });
+    }
+
+    const founderLocationReply = getFounderLocationReply(message, history);
+    if (founderLocationReply) {
+        return res.status(200).json({ reply: founderLocationReply });
     }
 
     const currentMessage = hostels.length > 0

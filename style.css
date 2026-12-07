@@ -967,6 +967,25 @@ button:hover,
     box-shadow: 0 18px 36px rgba(15, 118, 110, 0.18);
 }
 
+.hostel-card-photo {
+    aspect-ratio: 16 / 9;
+    display: block;
+    object-fit: cover;
+    width: 100%;
+}
+
+.hostel-photo-frame {
+    background: #F8FAFC;
+    margin: 0;
+}
+
+.hostel-photo-caption {
+    color: #64748B;
+    font-size: 0.74rem;
+    line-height: 1.4;
+    padding: 7px 12px;
+}
+
 .hostel-card-top {
     align-items: center;
     background: linear-gradient(135deg, #123B5D 0%, #0F766E 100%);
@@ -1025,6 +1044,17 @@ button:hover,
     flex-direction: column;
     gap: 12px;
     margin-bottom: 1.5rem;
+}
+
+.hostel-photo-disclaimer {
+    color: #64748B;
+    font-size: 0.88rem;
+    margin: -6px 0 0;
+}
+
+.hostel-photo-disclaimer a {
+    color: #0F766E;
+    font-weight: 700;
 }
 
 .hostel-list-heading h2 {
@@ -1942,6 +1972,54 @@ button:hover,
     padding: 24px 26px 28px;
 }
 
+.hostel-photo-panel {
+    background: #FFFFFF;
+    border: 1px solid #E1ECE9;
+    border-radius: 14px;
+    margin-bottom: 20px;
+    padding: 18px;
+}
+
+.hostel-photo-heading h3 {
+    color: #123B5D;
+    font-size: 1rem;
+    font-weight: 800;
+    margin: 0;
+}
+
+.hostel-photo-heading p {
+    color: #64748B;
+    font-size: 0.86rem;
+    margin: 5px 0 12px;
+}
+
+.hostel-photo-gallery {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 14px;
+}
+
+.hostel-photo-gallery-item {
+    background: #F8FAFC;
+    border: 1px solid #E1ECE9;
+    border-radius: 10px;
+    margin: 0;
+    overflow: hidden;
+}
+
+.hostel-photo-gallery img {
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    width: 100%;
+}
+
+.hostel-photo-gallery-item figcaption {
+    color: #64748B;
+    font-size: 0.74rem;
+    padding: 6px 8px;
+}
+
 .hostel-detail-overview {
     align-items: center;
     background: #FFFFFF;
@@ -2385,6 +2463,18 @@ button:hover,
     .hostel-list-actions {
         flex-wrap: wrap;
         justify-content: flex-start;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) and (pointer: coarse) {
+    #hostels .row > .col-md-4 {
+        width: 50%;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991.98px) and (pointer: fine) {
+    #hostels.container {
+        max-width: 900px;
     }
 }
 
@@ -2951,9 +3041,37 @@ body.dark-mode .hostel-review-heading h3 {
 }
 
 body.dark-mode .hostel-review-panel,
+body.dark-mode .hostel-photo-panel,
 body.dark-mode .hostel-review-item {
     background: #182638;
     border-color: #344357;
+}
+
+body.dark-mode .hostel-photo-heading h3 {
+    color: #E2E8F0;
+}
+
+body.dark-mode .hostel-photo-heading p {
+    color: #AAB7C7;
+}
+
+body.dark-mode .hostel-photo-frame,
+body.dark-mode .hostel-photo-gallery-item {
+    background: #182638;
+    border-color: #344357;
+}
+
+body.dark-mode .hostel-photo-caption,
+body.dark-mode .hostel-photo-gallery-item figcaption {
+    color: #AAB7C7;
+}
+
+body.dark-mode .hostel-photo-disclaimer {
+    color: #AAB7C7;
+}
+
+body.dark-mode .hostel-photo-disclaimer a {
+    color: #5EEAD4;
 }
 
 body.dark-mode .hostel-review-form legend,

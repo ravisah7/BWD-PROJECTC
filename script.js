@@ -1,6 +1,29 @@
 let showSavedHostels = false;
 let favoriteHostelIds = new Set();
 let comparedHostelIds = new Set();
+const representativeHostelPhotos = new Map([
+    ["sunrise hostel", "5137980"],
+    ["student home", "20725943"],
+    ["paradiese boys hostel", "35165103"],
+    ["galaxy prime hostel", "6903207"],
+    ["alpha hostel and pg", "9551389"],
+    ["uv boys hostel", "18132311"],
+    ["marco boys hostel", "6980724"],
+    ["pg boys hostels & pg", "8082324"],
+    ["imperia boys hostel", "8089268"],
+    ["devine girls hostel", "7511695"],
+    ["galaxy hostel (girls)", "18285958"],
+    ["kirti girls hostel", "36099777"],
+    ["samras girls hostel", "29283854"],
+    ["sanskruti girls hostel", "34496701"],
+    ["shravan boys hostel", "34496715"],
+    ["ankit boys hostel", "18153132"],
+    ["aniket boys hostel", "6549865"],
+    ["utkarsh girls hostel", "7651639"],
+    ["nrs boys hostel", "5371683"],
+    ["sahu boys hostel", "20418771"],
+    ["ram boys hostel", "31488380"]
+]);
 
 function applyHostelFilters() {
     const city = document.getElementById("city").value.toLowerCase().trim();
@@ -503,6 +526,65 @@ function escapeHtml(value) {
     });
 }
 
+function renderHostelPhotoGallery(hostelName) {
+    const gallery = document.getElementById("hostelPhotoGallery");
+    if (!gallery) {
+        return;
+    }
+
+    gallery.textContent = "";
+    const photoUrl = getRepresentativeHostelPhoto(hostelName);
+    if (!photoUrl) {
+        return;
+    }
+
+    const figure = document.createElement("figure");
+    figure.className = "hostel-photo-gallery-item";
+    const image = document.createElement("img");
+    image.src = photoUrl;
+    image.alt = "Representative hostel accommodation; actual property may differ";
+    image.loading = "lazy";
+    const caption = document.createElement("figcaption");
+    caption.textContent = "Representative stock photo; actual property may differ.";
+    figure.appendChild(image);
+    figure.appendChild(caption);
+    gallery.appendChild(figure);
+}
+
+function getRepresentativeHostelPhoto(hostelName) {
+    const normalizedName = hostelName.toLowerCase()
+        .replace(/['’]/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    const photoId = representativeHostelPhotos.get(normalizedName);
+    return photoId
+        ? "https://images.pexels.com/photos/" + photoId +
+            "/pexels-photo-" + photoId + ".jpeg?cs=tinysrgb&dpr=1&w=900"
+        : "";
+}
+
+function addRepresentativeHostelPhoto(card, hostelName) {
+    const photoUrl = getRepresentativeHostelPhoto(hostelName);
+    if (!photoUrl) {
+        return;
+    }
+
+    const figure = document.createElement("figure");
+    figure.className = "hostel-photo-frame";
+    const image = document.createElement("img");
+    image.className = "hostel-card-photo";
+    image.src = photoUrl;
+    image.alt = "Representative hostel accommodation; actual property may differ";
+    image.loading = "lazy";
+    image.decoding = "async";
+    const caption = document.createElement("figcaption");
+    caption.className = "hostel-photo-caption";
+    caption.textContent = "Representative stock photo; actual property may differ.";
+    figure.appendChild(image);
+    figure.appendChild(caption);
+    card.insertBefore(figure, card.firstElementChild);
+}
+
 function showDetails(name, city, rent, vacant, occupied, facilities) {
     const safeCity = escapeHtml(city);
     const formattedRent = Number(rent).toLocaleString("en-IN");
@@ -516,6 +598,15 @@ function showDetails(name, city, rent, vacant, occupied, facilities) {
 
     document.getElementById("modalTitle").textContent = name;
     document.getElementById("modalBody").innerHTML = `
+        <section class="hostel-photo-panel" aria-labelledby="hostelPhotoHeading">
+            <div class="hostel-photo-heading">
+                <h3 id="hostelPhotoHeading">Representative photo</h3>
+                <p>Illustrative stock image; actual hostel may differ.</p>
+            </div>
+            <div class="hostel-photo-gallery" id="hostelPhotoGallery"
+                 aria-label="Hostel photo gallery"></div>
+        </section>
+
         <section class="hostel-detail-overview" aria-label="Hostel summary">
             <div class="hostel-detail-location">
                 <span class="hostel-detail-label">LOCATION</span>
@@ -680,6 +771,8 @@ function showDetails(name, city, rent, vacant, occupied, facilities) {
         submitHostelReview(event, name);
     });
 
+    renderHostelPhotoGallery(name);
+
     const modalElement = document.getElementById("hostelModal");
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
     modal.show();
@@ -696,6 +789,7 @@ document.querySelectorAll("#hostels .card").forEach(function(card) {
     card.classList.add("hostel-card");
 
     if (title) {
+        addRepresentativeHostelPhoto(card, title.textContent.trim());
         const ratingSummary = document.createElement("p");
         ratingSummary.className = "card-text hostel-rating-summary";
         renderHostelReviewSummary(ratingSummary, title.textContent.trim());

@@ -13,6 +13,12 @@ visitor must review and send the email; the website does not send or store it.
 The separate [menu page](./menu.html) shows a sample vegetarian weekly menu,
 including Rice + Dal with lunch each day.
 
+## Hostel Photos
+
+Every listing displays a representative Pexels stock photo. These images are
+illustrative, not photos of the named properties, and require an internet
+connection. The details dialog shows the same representative image.
+
 ## AI Hostel Finder
 
 The AI assistant uses a Vercel serverless function at
