@@ -3,13 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Login to Hostel Dekho.">
+    <meta name="description" content="Find a hostel that fits your student life and feels like home with Hostel Dekho.">
     <title>Login | Hostel Dekho</title>
-    <link rel="stylesheet" href="style.css?v=25">
+    <link rel="stylesheet" href="style.css?v=27">
     <script src="login-session.js" defer></script>
 </head>
 <body class="login-page">
     <main class="login-screen">
+        <svg class="login-scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+                <linearGradient id="hostelFront" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#57C9B1"></stop>
+                    <stop offset="1" stop-color="#147A7A"></stop>
+                </linearGradient>
+                <linearGradient id="hostelSide" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#176B76"></stop>
+                    <stop offset="1" stop-color="#103B50"></stop>
+                </linearGradient>
+                <linearGradient id="hostelRoof" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#FFD080"></stop>
+                    <stop offset="1" stop-color="#E89543"></stop>
+                </linearGradient>
+                <linearGradient id="hostelRoofSide" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#E99A4C"></stop>
+                    <stop offset="1" stop-color="#A95737"></stop>
+                </linearGradient>
+            </defs>
+            <g class="login-building">
+                <ellipse cx="288" cy="729" rx="246" ry="38" fill="#02121D" opacity="0.28"></ellipse>
+                <ellipse cx="288" cy="704" rx="248" ry="112" fill="none" stroke="#B9F4E7" stroke-width="2" opacity="0.16" transform="rotate(-24 288 704)"></ellipse>
+                <path d="M92 344 290 230l198 114v248L290 706 92 592V344Z" fill="url(#hostelFront)" stroke="#B9F4E7" stroke-opacity="0.36" stroke-width="3"></path>
+                <path d="m290 458 198-114v248L290 706V458Z" fill="url(#hostelSide)" stroke="#B9F4E7" stroke-opacity="0.25" stroke-width="3"></path>
+                <path d="M70 340 290 211l220 129-220 129L70 340Z" fill="url(#hostelRoof)" stroke="#FFE4B3" stroke-opacity="0.8" stroke-width="3"></path>
+                <path d="m290 469 220-129v40L290 510 70 380v-40l220 129Z" fill="url(#hostelRoofSide)" opacity="0.94"></path>
+                <path d="m290 469 220-129v40L290 510V469Z" fill="#A95737" opacity="0.72"></path>
+                <path d="m145 397 65 38v85l-65-38v-85ZM225 444l42 25v85l-42-25v-85Z" fill="#BDEEF0" fill-opacity="0.88" stroke="#E9FFFA" stroke-opacity="0.76" stroke-width="3"></path>
+                <path d="m324 468 62-36v82l-62 36v-82ZM414 416l46-27v82l-46 27v-82Z" fill="#A7E7DF" fill-opacity="0.74" stroke="#D8FFF5" stroke-opacity="0.54" stroke-width="3"></path>
+                <path d="m171 548 72 42v92l-72-42v-92Z" fill="#F4C36F" fill-opacity="0.94" stroke="#FFE4B3" stroke-opacity="0.7" stroke-width="3"></path>
+                <circle cx="226" cy="630" r="4" fill="#8C542E"></circle>
+                <path d="M120 328 290 229l170 99M96 354l194 113 194-113" fill="none" stroke="#FFF0D5" stroke-opacity="0.42" stroke-width="3"></path>
+            </g>
+            <g class="login-cube" stroke="#D8FFF5" stroke-opacity="0.72" stroke-width="2">
+                <path d="m1126 261 78-45 78 45-78 45-78-45Z" fill="#F6BD69" fill-opacity="0.88"></path>
+                <path d="m1126 261 78 45v90l-78-45v-90Z" fill="#3EB6A1" fill-opacity="0.88"></path>
+                <path d="m1204 306 78-45v90l-78 45v-90Z" fill="#176B76" fill-opacity="0.92"></path>
+            </g>
+            <g fill="none" stroke="#B9F4E7" stroke-opacity="0.26" stroke-width="2">
+                <circle cx="1220" cy="660" r="104"></circle>
+                <circle cx="1220" cy="660" r="132" stroke-dasharray="5 13"></circle>
+            </g>
+            <circle cx="1315" cy="584" r="9" fill="#FFD080" opacity="0.9"></circle>
+            <circle cx="1115" cy="733" r="6" fill="#5AD3B8" opacity="0.9"></circle>
+        </svg>
         <section class="login-card" aria-labelledby="loginHeading">
             <svg class="login-illustration" viewBox="0 0 140 132" aria-hidden="true">
                 <ellipse cx="70" cy="116" rx="49" ry="10" fill="#0F766E" opacity="0.14"></ellipse>
@@ -24,14 +69,15 @@
                 <path d="M72 91v21l12-7V84l-12 7Z" fill="#F6C36A"></path>
             </svg>
             <div class="login-heading">
+                <span class="login-eyebrow">MADE FOR YOUR STUDENT LIFE</span>
                 <h1 id="loginHeading">Welcome to Hostel Dekho</h1>
-                <p>Find a comfortable place to call home.</p>
+                <p>Your next chapter starts here. Find a place that fits your life and feels like home.</p>
             </div>
             <form class="login-form" id="loginForm" action="index.html" method="get">
                 <label for="visitorName">Your name</label>
                 <input id="visitorName" name="visitorName" type="text" autocomplete="name"
                        placeholder="Enter your name" required>
-                <button class="login-button" type="submit">Login</button>
+                <button class="login-button" type="submit">Let's find your hostel</button>
                 <p class="login-status" id="loginStatus" role="alert" hidden></p>
             </form>
         </section>

@@ -10,15 +10,16 @@ body {
 
 .login-page {
     background:
-        radial-gradient(ellipse at 18% 82%, rgba(245, 158, 11, 0.17), transparent 34%),
-        radial-gradient(ellipse at 82% 18%, rgba(45, 212, 191, 0.2), transparent 38%),
-        linear-gradient(135deg, #071827 0%, #102F46 52%, #092A35 100%);
+        radial-gradient(ellipse at 12% 18%, rgba(251, 191, 99, 0.2), transparent 34%),
+        radial-gradient(ellipse at 88% 82%, rgba(45, 212, 191, 0.2), transparent 38%),
+        linear-gradient(135deg, #081B2A 0%, #123B50 52%, #0A3438 100%);
     min-height: 100vh;
     overflow-x: hidden;
 }
 
 .login-screen {
     align-items: center;
+    box-sizing: border-box;
     display: flex;
     justify-content: center;
     min-height: 100vh;
@@ -26,6 +27,27 @@ body {
     padding: 24px;
     position: relative;
     isolation: isolate;
+}
+
+.login-scene {
+    height: 100%;
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 100%;
+    z-index: 0;
+}
+
+.login-building {
+    animation: login-scene-float 8s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.login-cube {
+    animation: login-cube-float 6s ease-in-out infinite;
+    transform-box: fill-box;
+    transform-origin: center;
 }
 
 .login-card {
@@ -47,10 +69,11 @@ body {
     overflow: hidden;
     padding: 38px 42px;
     position: relative;
-    transform: perspective(1100px) rotateY(-5deg) rotateX(2deg);
+    transform: translateY(0);
     transform-style: preserve-3d;
     transition: transform 0.45s ease, box-shadow 0.45s ease;
     width: 460px;
+    z-index: 1;
 }
 
 .login-card:hover {
@@ -58,7 +81,7 @@ body {
         0 42px 100px rgba(0, 0, 0, 0.36),
         0 12px 30px rgba(15, 118, 110, 0.16),
         inset 0 1px 0 #FFFFFF;
-    transform: perspective(1100px) rotateY(0) rotateX(0) translateY(-4px);
+    transform: translateY(-4px);
 }
 
 .login-card::before,
@@ -97,6 +120,15 @@ body {
     position: relative;
     text-align: center;
     transform: translateZ(22px);
+}
+
+.login-eyebrow {
+    color: #0F766E;
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    margin-bottom: 10px;
 }
 
 .login-heading h1 {
@@ -169,18 +201,19 @@ body {
 }
 
 .login-screen::before {
+    background: radial-gradient(circle, rgba(45, 212, 191, 0.16), transparent 68%);
     height: min(76vw, 760px);
+    right: -17%;
+    top: -38%;
     width: min(76vw, 760px);
-    box-shadow:
-        0 0 0 52px rgba(255, 255, 255, 0.018),
-        0 0 0 104px rgba(255, 255, 255, 0.014);
 }
 
 .login-screen::after {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), transparent 62%);
+    background: radial-gradient(circle, rgba(251, 191, 99, 0.13), transparent 70%);
+    bottom: -34%;
     height: min(38vw, 380px);
+    left: -8%;
     width: min(38vw, 380px);
-    box-shadow: 0 0 100px rgba(45, 212, 191, 0.12);
 }
 
 .login-button {
@@ -225,6 +258,10 @@ body {
 }
 
 @media (max-width: 480px) {
+    .login-scene {
+        display: none;
+    }
+
     .login-card {
         min-height: 530px;
         padding: 34px 26px;
@@ -235,19 +272,38 @@ body {
     .login-card:hover {
         transform: translateY(-2px);
     }
-
-    .login-screen::before {
-        height: 82vw;
-        width: 82vw;
-    }
 }
 
 @media (prefers-reduced-motion: reduce) {
     .login-card,
     .login-button,
-    .login-illustration {
+    .login-illustration,
+    .login-building,
+    .login-cube {
         transition: none;
         animation: none;
+    }
+}
+
+@keyframes login-scene-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+@keyframes login-cube-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(0);
+    }
+
+    50% {
+        transform: translateY(-16px) rotate(5deg);
     }
 }
 
