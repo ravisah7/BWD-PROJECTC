@@ -3293,6 +3293,15 @@ body.dark-mode .food-menu-close-link {
     color: #FFFFFF;
 }
 
+.ai-assistant-founder-photo {
+    border-radius: 10px;
+    display: block;
+    height: auto;
+    margin-top: 10px;
+    max-width: 150px;
+    width: 100%;
+}
+
 .ai-assistant-suggestions {
     display: flex;
     gap: 7px;

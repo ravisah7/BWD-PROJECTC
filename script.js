@@ -1222,7 +1222,7 @@ const aiAssistantSend = document.getElementById("aiAssistantSend");
 const aiAssistantMessages = document.getElementById("aiAssistantMessages");
 const aiAssistantHistory = [];
 
-function appendAiAssistantMessage(role, text, extraClass) {
+function appendAiAssistantMessage(role, text, extraClass, photoUrl) {
     const message = document.createElement("article");
     message.className = "ai-assistant-message " +
         (role === "user" ? "is-user" : "is-assistant");
@@ -1230,6 +1230,15 @@ function appendAiAssistantMessage(role, text, extraClass) {
         message.classList.add(extraClass);
     }
     message.textContent = text;
+    if (photoUrl) {
+        const photo = document.createElement("img");
+        photo.className = "ai-assistant-founder-photo";
+        photo.src = photoUrl;
+        photo.alt = "Ravi Gupta, Hostel Dekho founder";
+        photo.loading = "lazy";
+        photo.decoding = "async";
+        message.appendChild(photo);
+    }
     aiAssistantMessages.appendChild(message);
     aiAssistantMessages.scrollTop = aiAssistantMessages.scrollHeight;
     return message;
@@ -1347,7 +1356,12 @@ if (aiAssistantToggle && aiAssistantPanel && aiAssistantClose &&
 
             thinkingMessage.remove();
             aiAssistantHistory.push({ role: "assistant", text: result.reply });
-            appendAiAssistantMessage("assistant", result.reply);
+            appendAiAssistantMessage(
+                "assistant",
+                result.reply,
+                null,
+                typeof result.photoUrl === "string" ? result.photoUrl : null
+            );
         } catch (error) {
             console.error("Hostel AI assistant request failed.", error);
             thinkingMessage.remove();

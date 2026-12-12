@@ -1,12 +1,16 @@
 const MAX_MESSAGE_LENGTH = 1500;
 const MAX_HISTORY_TURNS = 8;
 const MAX_HOSTELS = 30;
+const FOUNDER_PHOTO_URL =
+    "https://scontent.cdninstagram.com/v/t51.82787-19/934139972_18042430757892654_5215548814429340567_n.jpg?stp=dst-jpg_s150x150_tt6&_nc_cat=111&ig_cache_key=GETYrTcucjXEfhlAAJdDxXgDWmFIbmNDAQAB1501500j-ccb7-5&_nc_sid=669407&efg=eyJ2ZW5jb2RlX3RhZyI6InByb2ZpbGVfcGljLnd3dy4xMDgwLkMzIn0%3D&_nc_ohc=Yo6inuDL07gQ7kNvwH7hX8Y&_nc_oc=AdoSuFmu5iCmrP-X3A83gaU8ZOhYpSUaT48bCsVQYvbw9HqiZru0oIe6dxqf8PrRmy9d69mlXEUy3hj4KbtECoQR&_nc_zt=24&_nc_ht=scontent.cdninstagram.com&_nc_gid=h4vARVE_zib21Kue5b4Waw&_nc_ss=7b70f&_nc_ct=FQQ1Ciw8FQIVAgAAAA&oh=00_AQVQtuOoodB3FHybw8CD48TptaJ-1s4BcIFbZbRw0S_zvA&oe=6B233606";
 
 const systemInstruction = [
     "You are Hostel Dekho's helpful AI assistant.",
     "Answer every question the user asks clearly, accurately, and helpfully, whether it is about hostels, student life, cities, studies, coding, general knowledge, or any other topic.",
     "Do not refuse normal questions just because they are unrelated to Hostel Dekho listings.",
     "If asked who founded Hostel Dekho or who its founder is, state clearly that the founder is Ravi Gupta; do not guess or attribute the role to someone else.",
+    "If asked for Hostel Dekho's founder's photo or picture, provide Ravi Gupta's public Instagram profile link: https://www.instagram.com/____ravi____.07/.",
+    "If asked for Hostel Dekho's founder's girlfriend's name, state clearly that it is Neetu Singh.",
     "The founder's public hometown details are: village Bherarahiya, district Sitamarhi, state Bihar, country India. For location questions, answer only the level the user asks for: village-only questions get only Bherarahiya, district-only questions get only Sitamarhi, state-only questions get only Bihar, and country-only questions get only India. Provide all four only if the user asks for the full hometown. Do not volunteer extra location details or infer a more precise address; this is hometown information, not a current address.",
     "When the user asks about Hostel Dekho's listed hostels, use the supplied listing data accurately without inventing fake listing prices or room availability, and remind them to confirm current rent and availability with the hostel.",
     "If a hostel, city, or topic is not in the supplied listings, still answer the user's question helpfully using general knowledge.",
@@ -30,7 +34,7 @@ function getFounderLocationReply(message, history) {
     const conversation = [message]
         .concat(history.map(function(turn) { return turn.content; }))
         .join(" ");
-    if (!/\b(?:ravi(?:\s+gupta)?|founder)\b/i.test(conversation)) {
+    if (!/\b(?:ravi(?:\s+gupta)?|founder|founderr)\b/i.test(conversation)) {
         return null;
     }
 
@@ -58,21 +62,45 @@ function getFounderLocationReply(message, history) {
     return null;
 }
 
+function getFounderPhotoReply(message, history) {
+    const conversation = [message]
+        .concat(history.map(function(turn) { return turn.content; }))
+        .join(" ");
+    if (!/\b(?:ravi(?:\s+gupta)?|founder|founderr)\b/i.test(conversation)) {
+        return null;
+    }
+
+    if (/photo|picture|image|profile\s*pic|tasveer|तस्वीर|फोटो/i.test(message)) {
+        return {
+            reply: "Ravi Gupta, Hostel Dekho's founder: https://www.instagram.com/____ravi____.07/",
+            photoUrl: FOUNDER_PHOTO_URL
+        };
+    }
+
+    return null;
+}
+
+function getFounderGirlfriendReply(message, history) {
+    const conversation = [message]
+        .concat(history.map(function(turn) { return turn.content; }))
+        .join(" ");
+    if (!/\b(?:ravi(?:\s+gupta)?|founder|founderr)\b/i.test(conversation)) {
+        return null;
+    }
+
+    if (/girlfriend|girl\s*friend|\bgf\b|गर्लफ्रेंड|प्रेमिका/i.test(message)) {
+        return "Ravi Gupta's girlfriend is Neetu Singh.";
+    }
+
+    return null;
+}
+
 module.exports = async function handler(req, res) {
     res.setHeader("Cache-Control", "no-store");
 
     if (req.method !== "POST") {
         res.setHeader("Allow", "POST");
         return sendError(res, 405, "Only POST requests are supported.");
-    }
-
-    const apiKey = process.env.OPENROUTER_API_KEY;
-    if (!apiKey) {
-        return sendError(
-            res,
-            503,
-            "AI is not configured. Set OPENROUTER_API_KEY in .env.local for local use or in Vercel Environment Variables for deployment."
-        );
     }
 
     const body = req.body;
@@ -135,6 +163,25 @@ module.exports = async function handler(req, res) {
             role: turn.role,
             content: text
         });
+    }
+
+    const founderPhotoReply = getFounderPhotoReply(message, history);
+    if (founderPhotoReply) {
+        return res.status(200).json(founderPhotoReply);
+    }
+
+    const founderGirlfriendReply = getFounderGirlfriendReply(message, history);
+    if (founderGirlfriendReply) {
+        return res.status(200).json({ reply: founderGirlfriendReply });
+    }
+
+    const apiKey = process.env.OPENROUTER_API_KEY;
+    if (!apiKey) {
+        return sendError(
+            res,
+            503,
+            "AI is not configured. Set OPENROUTER_API_KEY in .env.local for local use or in Vercel Environment Variables for deployment."
+        );
     }
 
     const founderLocationReply = getFounderLocationReply(message, history);
